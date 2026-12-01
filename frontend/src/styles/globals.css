@@ -101,3 +101,9 @@ button:disabled {
 [data-interactive-zone='true'] ::-webkit-scrollbar-thumb:hover {
   background-color: #3a3f54;
 }
+
+/* ── Arabic typography safeguard: preserve cursive glyph joining ──────── */
+html[data-lang='ar'] *,
+html[data-lang='ar'] svg text {
+  letter-spacing: 0 !important;
+}

@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { useLanguage } from '../../i18n/useLanguage'
 import { SlideLayout } from '../../presentation/SlideLayout'
 
 const NODES = [
@@ -34,17 +35,16 @@ const EDGES: readonly [number, number][] = [
 /** Slide 01 — Cinematic Opening */
 export function Slide01Awakening() {
   const reduced = useReducedMotion()
+  const { tr } = useLanguage()
 
   return (
     <div className="relative h-full w-full overflow-hidden">
-      {/* Restrained geometric / particle vector backdrop */}
       <svg
         viewBox="0 0 1280 720"
         className="pointer-events-none absolute inset-0 h-full w-full"
         preserveAspectRatio="xMidYMid slice"
         aria-hidden
       >
-        {/* Subtle orbital geometry centered behind title */}
         <motion.circle
           cx="640"
           cy="360"
@@ -71,7 +71,6 @@ export function Slide01Awakening() {
         <line x1="640" y1="60" x2="640" y2="135" stroke="#252834" strokeWidth="1" />
         <line x1="640" y1="585" x2="640" y2="660" stroke="#252834" strokeWidth="1" />
 
-        {/* Constellation edges */}
         {EDGES.map(([a, b], idx) => (
           <motion.line
             key={`${a}-${b}`}
@@ -87,7 +86,6 @@ export function Slide01Awakening() {
           />
         ))}
 
-        {/* Coordinate particles */}
         {NODES.map((n, idx) => (
           <g key={idx}>
             <motion.circle
@@ -121,7 +119,7 @@ export function Slide01Awakening() {
             className="mb-[2.4cqh] flex items-center gap-3 font-mono text-[clamp(10px,0.85cqw,12px)] tracking-[0.3em] text-[#858A98] uppercase"
           >
             <span className="h-px w-10 bg-[#A78BFA]" />
-            <span>KERNEL / ORBIT · CHAPTER 01</span>
+            <span>{tr('KERNEL / ORBIT · CHAPTER 01', 'KERNEL / ORBIT · CHAPITRE 01', 'KERNEL / ORBIT · الفصل 01')}</span>
             <span className="h-px w-10 bg-[#22D3EE]" />
           </motion.div>
 
@@ -131,8 +129,8 @@ export function Slide01Awakening() {
             transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="font-display text-[clamp(38px,5.4cqw,80px)] leading-[0.98] font-bold tracking-[-0.03em] text-[#F5F5F7]"
           >
-            MACHINES CAN{' '}
-            <span className="text-[#A78BFA]">LEARN.</span>
+            {tr('MACHINES CAN ', 'LES MACHINES PEUVENT ', 'الآلات قادرة على ')}
+            <span className="text-[#A78BFA]">{tr('LEARN.', 'APPRENDRE.', 'التعلّم.')}</span>
           </motion.h1>
 
           <motion.p
@@ -141,7 +139,11 @@ export function Slide01Awakening() {
             transition={{ duration: 0.5, delay: 0.28 }}
             className="mt-[2.4cqh] font-sans text-[clamp(15px,1.5cqw,22px)] font-normal tracking-[-0.01em] text-[#858A98]"
           >
-            Discover what customers will want next — inside the recommendation model.
+            {tr(
+              'Discover what customers will want next — inside the recommendation model.',
+              'Découvrez ce que les clients voudront ensuite — au cœur du modèle de recommandation.',
+              'اكتشف ما سيرغب به العملاء لاحقًا — في قلب نموذج التوصية.',
+            )}
           </motion.p>
 
           <motion.div
@@ -151,15 +153,15 @@ export function Slide01Awakening() {
             className="mt-[4.6cqh] flex items-center gap-5 rounded-sm border border-[#252834] bg-[#11131A]/80 px-5 py-2.5 font-mono text-[clamp(10px,0.82cqw,11.5px)] tracking-[0.15em] text-[#858A98]"
           >
             <span>
-              PROJECT <span className="text-[#F5F5F7]">ORBIT</span>
+              {tr('PROJECT', 'PROJET', 'المشروع')} <span className="text-[#F5F5F7]">ORBIT</span>
             </span>
             <span className="h-3 w-px bg-[#252834]" />
             <span>
-              MODEL <span className="text-[#22D3EE]">IMPLICIT ALS</span>
+              {tr('MODEL', 'MODÈLE', 'النموذج')} <span className="text-[#22D3EE]">IMPLICIT ALS</span>
             </span>
             <span className="h-3 w-px bg-[#252834]" />
             <span>
-              DATA <span className="text-[#A78BFA]">UCI RETAIL (541,909)</span>
+              {tr('DATA', 'DONNÉES', 'البيانات')} <span className="text-[#A78BFA]">UCI RETAIL (541,909)</span>
             </span>
           </motion.div>
         </div>

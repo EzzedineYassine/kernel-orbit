@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useOrbitData } from '../hooks/useOrbitData'
+import { useLanguage } from '../i18n/useLanguage'
 import { orbitApi } from '../services/orbitApi'
 import type { LatentPoint, LatentSpaceResponse } from '../types/orbit'
 
@@ -19,6 +20,7 @@ export function LatentSpacePanel({
   onInspectProduct,
 }: LatentSpacePanelProps) {
   const { summary, modelVersion } = useOrbitData()
+  const { tr } = useLanguage()
   const [space, setSpace] = useState<LatentSpaceResponse | null>(null)
   const [hovered, setHovered] = useState<LatentPoint | null>(null)
 
@@ -37,7 +39,6 @@ export function LatentSpacePanel({
     }
   }, [selectedCustomerId, modelVersion])
 
-  // Compute SVG scatter bounds cleanly.
   const pts = space?.points ?? []
   const xs = pts.map((p) => p.x)
   const ys = pts.map((p) => p.y)
@@ -64,12 +65,16 @@ export function LatentSpacePanel({
       {/* Left 5 cols: Real Sparse Matrix Heatmap + Factorization Mechanics */}
       <div className="col-span-5 flex min-h-0 flex-col gap-2.5 rounded-sm border border-[#252834] bg-[#08090D]/90 p-3">
         <div className="flex shrink-0 items-center justify-between font-mono text-[10px] tracking-[0.14em] uppercase">
-          <span className="text-[#22D3EE]">Real Sparse Matrix Block R</span>
-          <span className="text-[#858A98]">12 USERS × 16 SKUS</span>
+          <span className="text-[#22D3EE]">
+            {tr('Real Sparse Matrix Block R', 'Bloc Réel de la Matrice Creuse R', 'مقطع حقيقي من المصفوفة المتناثرة R')}
+          </span>
+          <span className="text-[#858A98]" dir="ltr">
+            12 USERS × 16 SKUS
+          </span>
         </div>
 
         {sampleMatrix && (
-          <div className="flex min-h-0 flex-1 flex-col justify-center gap-1">
+          <div dir="ltr" className="flex min-h-0 flex-1 flex-col justify-center gap-1">
             {sampleMatrix.users.map((uid, r) => (
               <div key={uid} className="grid grid-cols-18 items-center gap-0.5">
                 <button
@@ -106,12 +111,18 @@ export function LatentSpacePanel({
         )}
 
         <div className="shrink-0 rounded-sm border border-[#252834] bg-[#11131A] p-2.5 font-mono text-[9.5px] leading-relaxed text-[#858A98]">
-          <div className="text-[#A78BFA]">MATRIX FACTORIZATION MECHANISM</div>
-          <div className="mt-1 text-[#F5F5F7]">
+          <div className="text-[#A78BFA]">
+            {tr('MATRIX FACTORIZATION MECHANISM', 'MÉCANISME DE FACTORISATION MATRICIELLE', 'آلية التحليل المصفوفي')}
+          </div>
+          <div className="mt-1 text-[#F5F5F7]" dir="ltr">
             R ({summary?.num_users.toLocaleString() ?? '3,751'} × {summary?.num_items.toLocaleString() ?? '3,049'}) ≈ U × Vᵀ
           </div>
           <div className="mt-0.5">
-            Dark cells are unobserved (?); ALS estimates affinity via dot product uᵤᵀ · vᵢ and ranks unseen SKUs.
+            {tr(
+              'Dark cells are unobserved (?); ALS estimates affinity via dot product uᵤᵀ · vᵢ and ranks unseen SKUs.',
+              'Les cellules sombres sont non observées (?) ; ALS estime l’affinité via uᵤᵀ · vᵢ et classe les produits inédits.',
+              'الخلايا الداكنة غير مُشاهَدة (?)؛ يقدّر ALS التوافق عبر uᵤᵀ · vᵢ ويرتّب المنتجات الجديدة.',
+            )}
           </div>
         </div>
       </div>
@@ -120,20 +131,24 @@ export function LatentSpacePanel({
       <div className="col-span-7 flex min-h-0 flex-col gap-2 rounded-sm border border-[#252834] bg-[#08090D]/90 p-3">
         <div className="flex shrink-0 items-center justify-between gap-2 font-mono text-[10px]">
           <span className="tracking-[0.14em] text-[#A78BFA] uppercase">
-            2D PCA Projection of Learned Latent Space
+            {tr(
+              '2D PCA Projection of Learned Latent Space',
+              'Projection ACP 2D de l’Espace Latent Appris',
+              'إسقاط PCA ثنائي الأبعاد للفضاء الكامن المتعلَّم',
+            )}
           </span>
           <span className="text-[#858A98]">
-            {space ? `Explained Variance: ${(space.total_explained_variance * 100).toFixed(1)}%` : 'Projecting…'}
+            {space
+              ? `${tr('Explained Variance', 'Variance expliquée', 'التباين المفسَّر')}: ${(space.total_explained_variance * 100).toFixed(1)}%`
+              : tr('Projecting…', 'Projection…', 'جارٍ الإسقاط…')}
           </span>
         </div>
 
-        <div className="relative min-h-0 flex-1 overflow-hidden rounded-sm border border-[#252834] bg-[#11131A]/75">
+        <div dir="ltr" className="relative min-h-0 flex-1 overflow-hidden rounded-sm border border-[#252834] bg-[#11131A]/75">
           <svg viewBox="0 0 520 300" className="h-full w-full" preserveAspectRatio="xMidYMid meet">
-            {/* Axis hairlines */}
             <line x1="38" y1="270" x2="494" y2="270" stroke="#252834" />
             <line x1="38" y1="24" x2="38" y2="270" stroke="#252834" />
 
-            {/* Rays from highlighted customer to its top-5 recommended products */}
             {activeUserPoint &&
               highlightedProducts.map((hp) => (
                 <line
@@ -149,7 +164,6 @@ export function LatentSpacePanel({
                 />
               ))}
 
-            {/* Background points */}
             {pts
               .filter((p) => !p.is_highlighted)
               .map((p) => (
@@ -169,7 +183,6 @@ export function LatentSpacePanel({
                 />
               ))}
 
-            {/* Highlighted Top-5 recommended products */}
             {highlightedProducts.map((p) => (
               <g
                 key={`hi-p-${p.id}`}
@@ -182,7 +195,6 @@ export function LatentSpacePanel({
               </g>
             ))}
 
-            {/* Highlighted active customer */}
             {activeUserPoint && (
               <g
                 className="cursor-pointer"
@@ -225,7 +237,6 @@ export function LatentSpacePanel({
             </text>
           </svg>
 
-          {/* Hover readout overlay */}
           {hovered && (
             <div className="pointer-events-none absolute top-2.5 right-2.5 max-w-[240px] rounded-sm border border-[#22D3EE]/60 bg-[#08090D]/95 px-2.5 py-1.5 font-mono text-[9.5px]">
               <div className={hovered.kind === 'customer' ? 'text-[#22D3EE]' : 'text-[#A78BFA]'}>
@@ -239,17 +250,21 @@ export function LatentSpacePanel({
           )}
         </div>
 
-        {/* Honest PCA disclaimer + legend */}
         <div className="flex shrink-0 items-center justify-between gap-3 font-mono text-[9px] text-[#858A98]">
           <span className="truncate">
-            <span className="text-[#F5F5F7]">PCA PROJECTION ONLY:</span> Axes show principal variance directions, not semantic categories.
+            <span className="text-[#F5F5F7]">{tr('PCA PROJECTION ONLY:', 'PROJECTION ACP UNIQUEMENT :', 'إسقاط PCA فقط:')}</span>{' '}
+            {tr(
+              'Axes show principal variance directions, not semantic categories.',
+              'Les axes représentent les directions de variance, pas des catégories sémantiques.',
+              'المحاور تمثل اتجاهات التباين الرئيسية وليست تصنيفات دلالية.',
+            )}
           </span>
           <span className="flex shrink-0 items-center gap-3">
             <span className="flex items-center gap-1 text-[#22D3EE]">
-              <span className="h-2 w-2 rounded-full bg-[#22D3EE]" /> Active User
+              <span className="h-2 w-2 rounded-full bg-[#22D3EE]" /> {tr('Active User', 'Client actif', 'العميل النشط')}
             </span>
             <span className="flex items-center gap-1 text-[#A78BFA]">
-              <span className="h-2 w-2 rounded-full border border-[#F5F5F7] bg-[#A78BFA]" /> Top-5 Recs
+              <span className="h-2 w-2 rounded-full border border-[#F5F5F7] bg-[#A78BFA]" /> {tr('Top-5 Recs', 'Top-5 Recos', 'أفضل 5 توصيات')}
             </span>
           </span>
         </div>

@@ -7,6 +7,7 @@ export interface PresentationState {
   direction: NavigationDirection
   isTransitioning: boolean
   isOverviewOpen: boolean
+  isSommaireOpen: boolean
   isFullscreen: boolean
 }
 
@@ -17,6 +18,7 @@ export interface PresentationActions {
   firstSlide: () => void
   lastSlide: () => void
   setOverviewOpen: (open: boolean) => void
+  setSommaireOpen: (open: boolean) => void
   setTransitioning: (val: boolean) => void
   setFullscreen: (val: boolean) => void
 }

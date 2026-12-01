@@ -1,3 +1,5 @@
+import { useLanguage } from '../i18n/useLanguage'
+
 interface MetricCardProps {
   label: string
   /** Pass null for Phase 7 live-metric slots (renders an explicit empty slot, never fake data). */
@@ -34,10 +36,12 @@ export function MetricCard({
   compact = false,
   className = '',
 }: MetricCardProps) {
+  const { dir } = useLanguage()
   const isSlot = value === null
 
   return (
     <div
+      dir={dir}
       className={`relative flex flex-col justify-between rounded-sm border border-[#252834] bg-[#11131A]/90 ${
         compact ? 'px-3.5 py-2.5' : 'px-4 py-3.5'
       } ${className}`}

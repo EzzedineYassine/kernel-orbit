@@ -1,38 +1,47 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ChapterHeader } from '../../components/ChapterHeader'
 import { DiagramFrame } from '../../components/DiagramFrame'
+import { useLanguage } from '../../i18n/useLanguage'
 import { SlideLayout } from '../../presentation/SlideLayout'
 
 /** Slide 05 — Traditional Programming vs. Machine Learning */
 export function Slide05TraditionalVsML() {
   const reduced = useReducedMotion()
+  const { tr } = useLanguage()
 
   return (
     <SlideLayout>
       <div className="col-span-12 flex h-full min-h-0 flex-col gap-[2.2cqh]">
         <ChapterHeader
-          eyebrow="CHAPTER 01 · THE PARADIGM INVERSION"
+          eyebrow={tr('CHAPTER 01 · THE PARADIGM INVERSION', 'CHAPITRE 01 · INVERSION DE PARADIGME', 'الفصل 01 · انقلاب النموذج')}
           title={
             <>
-              Traditional Programming vs.{' '}
-              <span className="text-[#22D3EE]">Machine Learning</span>
+              {tr('Traditional Programming vs. ', 'Programmation classique vs. ', 'البرمجة التقليدية مقابل ')}
+              <span className="text-[#22D3EE]">{tr('Machine Learning', 'Machine Learning', 'تعلّم الآلة')}</span>
             </>
           }
-          subtitle="We invert the flow: instead of supplying rules to get answers, we supply labeled data to discover the model."
+          subtitle={tr(
+            'We invert the flow: instead of supplying rules to get answers, we supply historical data to discover the model.',
+            'Nous inversons le flux : au lieu de fournir des règles pour obtenir des réponses, nous fournissons des données pour découvrir le modèle.',
+            'نعكس التدفق: بدلًا من تقديم قواعد للحصول على إجابات، نُقدّم البيانات التاريخية لاكتشاف النموذج.',
+          )}
           compact
         />
 
         <DiagramFrame
           figure="FIG 01.E"
-          title="COMPUTATIONAL FLOW INVERSION"
-          meta="INPUTS → ENGINE → OUTPUT"
-          caption="Classical code executes fixed logic written by engineers; Machine Learning induces logic from historical observations."
+          title={tr('COMPUTATIONAL FLOW INVERSION', 'INVERSION DU FLUX DE CALCUL', 'انقلاب التدفق الحسابي')}
+          meta={tr('INPUTS → ENGINE → OUTPUT', 'ENTRÉES → MOTEUR → SORTIE', 'المدخلات → المحرك → المخرجات')}
+          caption={tr(
+            'Classical code executes fixed logic written by engineers; Machine Learning induces logic from historical observations.',
+            'Le code classique exécute une logique fixe écrite par des ingénieurs ; le ML déduit la logique des observations historiques.',
+            'الكود التقليدي ينفّذ منطقًا ثابتًا كتبه المهندسون، أما تعلّم الآلة فيستخلص المنطق من السجلات التاريخية.',
+          )}
           className="min-h-0 flex-1"
         >
           <svg viewBox="0 0 960 320" className="h-full w-full" preserveAspectRatio="xMidYMid meet">
-            {/* ── Row 1: Traditional Programming ── */}
             <text x="28" y="34" fill="#858A98" fontSize="11" fontFamily="JetBrains Mono" letterSpacing="2">
-              01 / TRADITIONAL PROGRAMMING
+              {tr('01 / TRADITIONAL PROGRAMMING', '01 / PROGRAMMATION CLASSIQUE', '01 / البرمجة التقليدية')}
             </text>
 
             <motion.g
@@ -42,16 +51,15 @@ export function Slide05TraditionalVsML() {
             >
               <rect x="28" y="50" width="180" height="44" rx="3" fill="#08090D" stroke="#252834" />
               <text x="118" y="77" textAnchor="middle" fill="#F5F5F7" fontSize="13" fontFamily="Space Grotesk" fontWeight="600">
-                RULES (Code)
+                {tr('RULES (Code)', 'RÈGLES (Code)', 'القواعد (الكود)')}
               </text>
 
               <rect x="28" y="102" width="180" height="44" rx="3" fill="#08090D" stroke="#252834" />
               <text x="118" y="129" textAnchor="middle" fill="#F5F5F7" fontSize="13" fontFamily="Space Grotesk" fontWeight="600">
-                DATA (Inputs)
+                {tr('DATA (Inputs)', 'DONNÉES (Entrées)', 'البيانات (المدخلات)')}
               </text>
             </motion.g>
 
-            {/* Arrows into engine */}
             <motion.path
               d="M 208 72 L 320 72 L 320 98 L 364 98"
               fill="none"
@@ -72,16 +80,14 @@ export function Slide05TraditionalVsML() {
             />
             <polygon points="364,93 374,98 364,103" fill="#858A98" />
 
-            {/* Processor box */}
             <rect x="374" y="64" width="210" height="68" rx="3" fill="#11131A" stroke="#858A98" strokeOpacity="0.6" />
             <text x="479" y="94" textAnchor="middle" fill="#F5F5F7" fontSize="13" fontFamily="Space Grotesk" fontWeight="600">
-              EXECUTION ENGINE
+              {tr('EXECUTION ENGINE', 'MOTEUR D’EXÉCUTION', 'محرك التنفيذ')}
             </text>
             <text x="479" y="114" textAnchor="middle" fill="#858A98" fontSize="10.5" fontFamily="JetBrains Mono">
-              Deterministic logic
+              {tr('Deterministic logic', 'Logique déterministe', 'منطق حتمي ثابت')}
             </text>
 
-            {/* Arrow to output */}
             <motion.line
               x1="584"
               y1="98"
@@ -97,15 +103,13 @@ export function Slide05TraditionalVsML() {
 
             <rect x="728" y="68" width="204" height="60" rx="3" fill="#08090D" stroke="#252834" />
             <text x="830" y="103" textAnchor="middle" fill="#F5F5F7" fontSize="14" fontFamily="Space Grotesk" fontWeight="600">
-              ANSWERS
+              {tr('ANSWERS', 'RÉPONSES', 'الإجابات')}
             </text>
 
-            {/* Horizontal separator */}
             <line x1="28" y1="168" x2="932" y2="168" stroke="#252834" strokeDasharray="4 6" />
 
-            {/* ── Row 2: Machine Learning ── */}
             <text x="28" y="196" fill="#22D3EE" fontSize="11" fontFamily="JetBrains Mono" letterSpacing="2">
-              02 / MACHINE LEARNING
+              {tr('02 / MACHINE LEARNING', '02 / MACHINE LEARNING', '02 / تعلّم الآلة')}
             </text>
 
             <motion.g
@@ -114,17 +118,16 @@ export function Slide05TraditionalVsML() {
               transition={{ duration: 0.4, delay: 0.3 }}
             >
               <rect x="28" y="212" width="180" height="44" rx="3" fill="#08090D" stroke="#22D3EE" strokeOpacity="0.6" />
-              <text x="118" y="239" textAnchor="middle" fill="#22D3EE" fontSize="12.5" fontFamily="Space Grotesk" fontWeight="600">
-                DATA (Customers &amp; Items)
+              <text x="118" y="239" textAnchor="middle" fill="#22D3EE" fontSize="12" fontFamily="Space Grotesk" fontWeight="600">
+                {tr('DATA (Customers & Items)', 'DONNÉES (Clients & SKUs)', 'البيانات (عملاء ومنتجات)')}
               </text>
 
               <rect x="28" y="264" width="180" height="44" rx="3" fill="#08090D" stroke="#A78BFA" strokeOpacity="0.7" />
-              <text x="118" y="291" textAnchor="middle" fill="#A78BFA" fontSize="12.5" fontFamily="Space Grotesk" fontWeight="600">
-                HISTORY (Interactions)
+              <text x="118" y="291" textAnchor="middle" fill="#A78BFA" fontSize="12" fontFamily="Space Grotesk" fontWeight="600">
+                {tr('HISTORY (Interactions)', 'HISTORIQUE (Achats)', 'السجل (التفاعلات)')}
               </text>
             </motion.g>
 
-            {/* Arrows into learning algorithm */}
             <motion.path
               d="M 208 234 L 320 234 L 320 260 L 364 260"
               fill="none"
@@ -145,16 +148,14 @@ export function Slide05TraditionalVsML() {
             />
             <polygon points="364,255 374,260 364,265" fill="#22D3EE" />
 
-            {/* Learning Algorithm box */}
             <rect x="374" y="226" width="210" height="68" rx="3" fill="#11131A" stroke="#A78BFA" strokeWidth="1.5" />
             <text x="479" y="256" textAnchor="middle" fill="#F5F5F7" fontSize="13" fontFamily="Space Grotesk" fontWeight="600">
-              LEARNING ALGORITHM
+              {tr('LEARNING ALGORITHM', 'ALGORITHME D’APPRENTISSAGE', 'خوارزمية التعلّم')}
             </text>
             <text x="479" y="276" textAnchor="middle" fill="#A78BFA" fontSize="10.5" fontFamily="JetBrains Mono">
-              Fits patterns from examples
+              {tr('Fits patterns from examples', 'Ajuste les motifs par l’exemple', 'تستخلص الأنماط من الأمثلة')}
             </text>
 
-            {/* Arrow to learned model */}
             <motion.line
               x1="584"
               y1="260"
@@ -175,10 +176,10 @@ export function Slide05TraditionalVsML() {
             >
               <rect x="728" y="226" width="204" height="68" rx="3" fill="#22D3EE" fillOpacity="0.1" stroke="#22D3EE" strokeWidth="1.5" />
               <text x="830" y="256" textAnchor="middle" fill="#22D3EE" fontSize="14" fontFamily="Space Grotesk" fontWeight="700">
-                LEARNED MODEL
+                {tr('LEARNED MODEL', 'MODÈLE APPRIS', 'النموذج المتعلَّم')}
               </text>
               <text x="830" y="276" textAnchor="middle" fill="#F5F5F7" fontSize="10.5" fontFamily="JetBrains Mono">
-                Predicts on new data
+                {tr('Predicts on new data', 'Prédit sur de nouvelles données', 'يتنبأ على بيانات جديدة')}
               </text>
             </motion.g>
           </svg>

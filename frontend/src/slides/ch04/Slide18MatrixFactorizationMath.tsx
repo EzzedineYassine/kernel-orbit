@@ -3,11 +3,13 @@ import { ChapterHeader } from '../../components/ChapterHeader'
 import { DiagramFrame } from '../../components/DiagramFrame'
 import { MathFormula } from '../../components/MathFormula'
 import { SplitLayout } from '../../components/SplitLayout'
+import { useLanguage } from '../../i18n/useLanguage'
 import { SlideLayout } from '../../presentation/SlideLayout'
 
 /** Slide 18 — The Mathematics of Matrix Factorization */
 export function Slide18MatrixFactorizationMath() {
   const reduced = useReducedMotion()
+  const { tr } = useLanguage()
 
   return (
     <SlideLayout>
@@ -16,19 +18,23 @@ export function Slide18MatrixFactorizationMath() {
         left={
           <div className="flex flex-col gap-[2cqh]">
             <ChapterHeader
-              eyebrow="CHAPTER 04 · THE MATHEMATICS"
+              eyebrow={tr('CHAPTER 04 · THE MATHEMATICS', 'CHAPITRE 04 · LES MATHÉMATIQUES', 'الفصل 04 · الرياضيات')}
               title={
                 <>
-                  Matrix Factorization:{' '}
-                  <span className="text-[#A78BFA]">R ≈ U × Vᵀ</span>
+                  {tr('Matrix Factorization: ', 'Factorisation Matricielle : ', 'التحليل المصفوفي: ')}
+                  <span className="text-[#A78BFA]" dir="ltr">R ≈ U × Vᵀ</span>
                 </>
               }
-              subtitle="Approximate the giant sparse interaction matrix as the product of two low-rank dense factor matrices."
+              subtitle={tr(
+                'Approximate the giant sparse interaction matrix as the product of two low-rank dense factor matrices.',
+                'Approcher la grande matrice creuse par le produit de deux matrices denses de faible rang.',
+                'تقريب مصفوفة التفاعلات المتناثرة الضخمة بحاصل ضرب مصفوفتين كثافتين منخفضتي الرتبة.',
+              )}
               compact
             />
 
             <MathFormula
-              label="Low-Rank Decomposition"
+              label={tr('Low-Rank Decomposition', 'Décomposition de faible rang', 'التفكيك منخفض الرتبة')}
               compact
               formula={
                 <span className="flex items-baseline gap-2.5">
@@ -44,7 +50,7 @@ export function Slide18MatrixFactorizationMath() {
             />
 
             <MathFormula
-              label="Implicit ALS Objective (Hu, Koren & Volinsky)"
+              label={tr('Implicit ALS Objective (Hu, Koren & Volinsky)', 'Fonction objectif ALS implicite (Hu, Koren & Volinsky)', 'دالة الهدف لنموذج ALS الضمني (Hu, Koren & Volinsky)')}
               compact
               formula={
                 <span className="flex flex-wrap items-center gap-1.5 text-[0.76em]">
@@ -60,9 +66,9 @@ export function Slide18MatrixFactorizationMath() {
                 </span>
               }
               annotations={[
-                { symbol: 'pᵤᵢ ∈ {0,1}', meaning: 'Binary preference indicator', accent: 'neutral' },
-                { symbol: 'Cᵤᵢ = 1+αrᵤᵢ', meaning: 'Implicit confidence weight', accent: 'secondary' },
-                { symbol: 'λ', meaning: 'L₂ regularization penalty', accent: 'primary' },
+                { symbol: 'pᵤᵢ ∈ {0,1}', meaning: tr('Binary preference indicator', 'Indicateur binaire de préférence', 'مؤشر التفضيل الثنائي'), accent: 'neutral' },
+                { symbol: 'Cᵤᵢ = 1+αrᵤᵢ', meaning: tr('Implicit confidence weight', 'Poids de confiance implicite', 'وزن الثقة الضمنية'), accent: 'secondary' },
+                { symbol: 'λ', meaning: tr('L₂ regularization penalty', 'Pénalité de régularisation L₂', 'معامل التنظيم L₂'), accent: 'primary' },
               ]}
             />
           </div>
@@ -70,13 +76,16 @@ export function Slide18MatrixFactorizationMath() {
         right={
           <DiagramFrame
             figure="FIG 04.C"
-            title="LOW-RANK FACTOR GEOMETRY"
+            title={tr('LOW-RANK FACTOR GEOMETRY', 'GÉOMÉTRIE DES FACTEURS', 'هندسة العوامل منخفضة الرتبة')}
             meta="k ≪ min(m, n)"
-            caption="Each entry r̂ᵤᵢ is reconstructed by taking the dot product of row u from U and column i from Vᵀ."
+            caption={tr(
+              'Each entry r̂ᵤᵢ is reconstructed by taking the dot product of row u from U and column i from Vᵀ.',
+              'Chaque entrée r̂ᵤᵢ est reconstruite par le produit scalaire de la ligne u de U et de la colonne i de Vᵀ.',
+              'تُحسَب كل قيمة r̂ᵤᵢ عبر الضرب النقطي للصف u من U مع العمود i من Vᵀ.',
+            )}
             className="h-full"
           >
             <svg viewBox="0 0 480 310" className="h-full w-full" preserveAspectRatio="xMidYMid meet">
-              {/* Matrix R */}
               <motion.g
                 initial={reduced ? false : { opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -99,7 +108,6 @@ export function Slide18MatrixFactorizationMath() {
                 ≈
               </text>
 
-              {/* Matrix U */}
               <motion.g
                 initial={reduced ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -112,7 +120,7 @@ export function Slide18MatrixFactorizationMath() {
                   U (m × k)
                 </text>
                 <text x="232" y="252" textAnchor="middle" fill="#22D3EE" fontSize="9.5" fontFamily="JetBrains Mono">
-                  User factors
+                  {tr('User factors', 'Facteurs clients', 'عوامل العملاء')}
                 </text>
               </motion.g>
 
@@ -120,7 +128,6 @@ export function Slide18MatrixFactorizationMath() {
                 ×
               </text>
 
-              {/* Matrix V^T */}
               <motion.g
                 initial={reduced ? false : { opacity: 0, x: 8 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -133,12 +140,12 @@ export function Slide18MatrixFactorizationMath() {
                   Vᵀ (k × n)
                 </text>
                 <text x="383" y="192" textAnchor="middle" fill="#A78BFA" fontSize="9.5" fontFamily="JetBrains Mono">
-                  Product factors
+                  {tr('Product factors', 'Facteurs produits', 'عوامل المنتجات')}
                 </text>
               </motion.g>
 
               <text x="240" y="290" textAnchor="middle" fill="#858A98" fontSize="9.5" fontFamily="JetBrains Mono">
-                DEFAULT ORBIT RANK: k = 32 LATENT FACTORS
+                {tr('DEFAULT ORBIT RANK: k = 32 LATENT FACTORS', 'RANG ORBIT PAR DÉFAUT : k = 32 FACTEURS LATENTS', 'الرتبة الافتراضية في ORBIT: k = 32 عاملًا كامنًا')}
               </text>
             </svg>
           </DiagramFrame>

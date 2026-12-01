@@ -4,13 +4,17 @@ import { DiagramFrame } from '../../components/DiagramFrame'
 import { MetricCard } from '../../components/MetricCard'
 import { SplitLayout } from '../../components/SplitLayout'
 import { useOrbitData } from '../../hooks/useOrbitData'
+import { useLanguage } from '../../i18n/useLanguage'
 import { SlideLayout } from '../../presentation/SlideLayout'
 
 /** Slide 26 — Chronological Holdout: ALS vs. Popularity & Cold-Start Accounting */
 export function Slide26OverfittingUnderfitting() {
   const reduced = useReducedMotion()
   const { metrics, loading } = useOrbitData()
-  const slotLabel = loading ? 'Loading live metrics…' : 'Start ORBIT backend (:8000)'
+  const { tr } = useLanguage()
+  const slotLabel = loading
+    ? tr('Loading live metrics…', 'Chargement…', 'جارٍ التحميل…')
+    : tr('Start ORBIT backend (:8000)', 'Démarrer ORBIT (:8000)', 'شغّل خادم ORBIT (:8000)')
 
   const rows = metrics
     ? [
@@ -31,36 +35,45 @@ export function Slide26OverfittingUnderfitting() {
         left={
           <div className="flex flex-col gap-[1.8cqh]">
             <ChapterHeader
-              eyebrow="CHAPTER 06 · REAL HOLDOUT RESULTS"
+              eyebrow={tr('CHAPTER 06 · REAL HOLDOUT RESULTS', 'CHAPITRE 06 · RÉSULTATS RÉELS', 'الفصل 06 · نتائج الاختبار الفعلية')}
               title={
                 <>
-                  ALS <span className="text-[#858A98]">vs.</span>{' '}
-                  <span className="text-[#22D3EE]">Popularity Baseline</span>
+                  ALS <span className="text-[#858A98]">{tr('vs.', 'vs.', 'مقابل')}</span>{' '}
+                  <span className="text-[#22D3EE]">{tr('Popularity Baseline', 'Référence Popularité', 'معيار الشعبية')}</span>
                 </>
               }
-              subtitle="Every number below is computed live by the FastAPI backend on held-out future transactions — zero fabricated figures."
+              subtitle={tr(
+                'Every number below is computed live by the FastAPI backend on held-out future transactions — zero fabricated figures.',
+                'Chaque chiffre ci-dessous est calculé en direct par FastAPI sur des transactions futures — aucune donnée fabriquée.',
+                'كل رقم هنا محسوب مباشرةً بواسطة خادم FastAPI على معاملات مستقبلية حقيقية — دون أي أرقام مصطنعة.',
+              )}
               compact
             />
 
             <div className="grid grid-cols-1 gap-2">
               <MetricCard
-                label="Warm Users Evaluated"
+                label={tr('Warm Users Evaluated', 'Clients actifs évalués', 'العملاء النشطون المُقيَّمون')}
                 value={metrics ? metrics.evaluated_warm_users.toLocaleString() : null}
-                note="Had training history + unseen future buys"
+                note={tr('Had training history + unseen future buys', 'Historique d’entraînement + achats futurs', 'لديهم تدريب + مشتريات مستقبلية جديدة')}
                 accent="secondary"
                 slotLabel={slotLabel}
                 compact
               />
               <MetricCard
-                label="Cold-Start Users Excluded"
+                label={tr('Cold-Start Users Excluded', 'Clients démarrage à froid exclus', 'عملاء البداية الباردة المستبعدون')}
                 value={metrics ? metrics.excluded_cold_start_users.toLocaleString() : null}
-                note="First appeared in test window (need fallback)"
+                note={tr('First appeared in test window (need fallback)', 'Apparus uniquement en test (nécessitent un repli)', 'ظهروا لأول مرة في نافذة الاختبار')}
                 accent="primary"
                 slotLabel={slotLabel}
                 compact
               />
               <div className="rounded-sm border border-[#252834] bg-[#08090D] px-3.5 py-2.5 font-sans text-[clamp(10px,0.84cqw,12px)] leading-snug text-[#858A98]">
-                <span className="font-mono text-[#A78BFA]">HONEST SCOPE:</span> Offline metrics reflect held-out historical orders, not a guarantee of live future clicks or revenue.
+                <span className="font-mono text-[#A78BFA]">{tr('HONEST SCOPE:', 'PORTÉE HONNÊTE :', 'نطاق التقييم:')}</span>{' '}
+                {tr(
+                  'Offline metrics reflect held-out historical orders, not a guarantee of live future clicks or revenue.',
+                  'Les métriques hors ligne reflètent des commandes passées, pas une garantie de clics ou revenus futurs.',
+                  'تعكس المقاييس الطلبات التاريخية المحجوزة وليست ضمانًا لسلوك النقر أو المبيعات المستقبلية.',
+                )}
               </div>
             </div>
           </div>
@@ -68,9 +81,13 @@ export function Slide26OverfittingUnderfitting() {
         right={
           <DiagramFrame
             figure="FIG 06.C"
-            title="LIVE CHRONOLOGICAL COMPARISON"
-            meta={metrics ? `CUTOFF ${metrics.split_cutoff_date}` : 'CONNECTING TO API'}
-            caption="ALS outperforms the non-personalized Popularity baseline across every top-K ranking metric on future unseen purchases."
+            title={tr('LIVE CHRONOLOGICAL COMPARISON', 'COMPARAISON CHRONOLOGIQUE EN DIRECT', 'مقارنة زمنية مباشرة')}
+            meta={metrics ? `CUTOFF ${metrics.split_cutoff_date}` : tr('CONNECTING TO API', 'CONNEXION API', 'جارٍ الاتصال')}
+            caption={tr(
+              'ALS outperforms the non-personalized Popularity baseline across every top-K ranking metric on future unseen purchases.',
+              'ALS surpasse la référence de popularité sur chaque métrique Top-K sur les futurs achats inédits.',
+              'يتفوّق ALS على معيار الشعبية في كل مقياس ترتيب Top-K على المشتريات المستقبلية الجديدة.',
+            )}
             className="h-full"
             bodyClassName="flex-col items-stretch justify-center gap-3 px-3"
           >
@@ -79,7 +96,7 @@ export function Slide26OverfittingUnderfitting() {
                 <span className="h-2.5 w-3 rounded-xs bg-[#22D3EE]" /> Implicit ALS
               </span>
               <span className="flex items-center gap-1.5 text-[#858A98]">
-                <span className="h-2.5 w-3 rounded-xs bg-[#858A98]/70" /> Popularity Baseline
+                <span className="h-2.5 w-3 rounded-xs bg-[#858A98]/70" /> {tr('Popularity Baseline', 'Popularité', 'معيار الشعبية')}
               </span>
             </div>
 

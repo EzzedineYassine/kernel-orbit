@@ -20,8 +20,19 @@ export function PresentationProvider({ children }: { children: ReactNode }) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [direction, setDirection] = useState<NavigationDirection>('next')
   const [isTransitioning, setTransitioning] = useState(false)
-  const [isOverviewOpen, setOverviewOpen] = useState(false)
+  const [isOverviewOpen, setOverviewOpenState] = useState(false)
+  const [isSommaireOpen, setSommaireOpenState] = useState(false)
   const [isFullscreen, setFullscreen] = useState(false)
+
+  const setOverviewOpen = useCallback((open: boolean) => {
+    setOverviewOpenState(open)
+    if (open) setSommaireOpenState(false)
+  }, [])
+
+  const setSommaireOpen = useCallback((open: boolean) => {
+    setSommaireOpenState(open)
+    if (open) setOverviewOpenState(false)
+  }, [])
 
   const navigate = useCallback(
     (target: number, dir: NavigationDirection) => {
@@ -48,6 +59,7 @@ export function PresentationProvider({ children }: { children: ReactNode }) {
       direction,
       isTransitioning,
       isOverviewOpen,
+      isSommaireOpen,
       isFullscreen,
       nextSlide,
       prevSlide,
@@ -55,6 +67,7 @@ export function PresentationProvider({ children }: { children: ReactNode }) {
       firstSlide,
       lastSlide,
       setOverviewOpen,
+      setSommaireOpen,
       setTransitioning,
       setFullscreen,
       slides,
@@ -70,12 +83,15 @@ export function PresentationProvider({ children }: { children: ReactNode }) {
     direction,
     isTransitioning,
     isOverviewOpen,
+    isSommaireOpen,
     isFullscreen,
     nextSlide,
     prevSlide,
     goToSlide,
     firstSlide,
     lastSlide,
+    setOverviewOpen,
+    setSommaireOpen,
   ])
 
   return <PresentationContext.Provider value={value}>{children}</PresentationContext.Provider>

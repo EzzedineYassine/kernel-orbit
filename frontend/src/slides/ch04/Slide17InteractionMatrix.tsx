@@ -4,6 +4,7 @@ import { DiagramFrame } from '../../components/DiagramFrame'
 import { MathFormula } from '../../components/MathFormula'
 import { SplitLayout } from '../../components/SplitLayout'
 import { useOrbitData } from '../../hooks/useOrbitData'
+import { useLanguage } from '../../i18n/useLanguage'
 import { SlideLayout } from '../../presentation/SlideLayout'
 
 const MATRIX_USERS = ['CUST-14911', 'CUST-12748', 'CUST-17841', 'CUST-14606', 'CUST-15311'] as const
@@ -20,6 +21,7 @@ const MATRIX_CELLS: readonly (readonly (number | null)[])[] = [
 export function Slide17InteractionMatrix() {
   const reduced = useReducedMotion()
   const { summary } = useOrbitData()
+  const { tr } = useLanguage()
 
   const usersStr = summary ? summary.num_users.toLocaleString() : '3,751'
   const itemsStr = summary ? summary.num_items.toLocaleString() : '3,049'
@@ -33,18 +35,23 @@ export function Slide17InteractionMatrix() {
         left={
           <div className="flex flex-col gap-[2.2cqh]">
             <ChapterHeader
-              eyebrow="CHAPTER 04 · THE INTERACTION MATRIX"
+              eyebrow={tr('CHAPTER 04 · THE INTERACTION MATRIX', 'CHAPITRE 04 · LA MATRICE D’INTERACTIONS', 'الفصل 04 · مصفوفة التفاعلات')}
               title={
                 <>
-                  Customer × Product <span className="text-[#A78BFA]">Matrix R</span>
+                  {tr('Customer × Product ', 'Matrice Clients × Produits ', 'مصفوفة العملاء × المنتجات ')}
+                  <span className="text-[#A78BFA]">{tr('Matrix R', 'R', 'R')}</span>
                 </>
               }
-              subtitle="Every customer is a row, every product is a column, and every cell records implicit purchase strength."
+              subtitle={tr(
+                'Every customer is a row, every product is a column, and every cell records implicit purchase strength.',
+                'Chaque client est une ligne, chaque produit une colonne, et chaque cellule enregistre l’intensité d’achat implicite.',
+                'كل عميل يمثّل صفًا، وكل منتج يمثّل عمودًا، وكل خلية تسجّل قوة الشراء الضمنية.',
+              )}
               compact
             />
 
             <MathFormula
-              label="Sparse Implicit Matrix"
+              label={tr('Sparse Implicit Matrix', 'Matrice implicite creuse', 'مصفوفة ضمنية متناثرة')}
               compact
               formula={
                 <span className="flex items-baseline gap-2.5 text-[0.9em]">
@@ -56,30 +63,45 @@ export function Slide17InteractionMatrix() {
                 </span>
               }
               annotations={[
-                { symbol: `m = ${usersStr}`, meaning: 'Active customers', accent: 'secondary' },
-                { symbol: `n = ${itemsStr}`, meaning: 'Merchandise SKUs', accent: 'primary' },
-                { symbol: sparsityStr, meaning: 'Empty unobserved entries', accent: 'neutral' },
+                { symbol: `m = ${usersStr}`, meaning: tr('Active customers', 'Clients actifs', 'العملاء النشطون'), accent: 'secondary' },
+                { symbol: `n = ${itemsStr}`, meaning: tr('Merchandise SKUs', 'Références produits', 'المنتجات المتاحة'), accent: 'primary' },
+                { symbol: sparsityStr, meaning: tr('Empty unobserved entries', 'Entrées vides non observées', 'الخلايا الفارغة غير المشاهدة'), accent: 'neutral' },
               ]}
             />
 
             <p className="font-sans text-[clamp(11px,0.92cqw,13px)] leading-relaxed text-[#858A98]">
-              Only <span className="font-mono text-[#22D3EE]">{nnzStr}</span> pairs have recorded purchases. The remaining{' '}
-              <span className="font-mono text-[#F5F5F7]">?</span> cells are unknown opportunities — the exact targets ORBIT scores.
+              {tr('Only ', 'Seules ', 'فقط ')}
+              <span className="font-mono text-[#22D3EE]">{nnzStr}</span>
+              {tr(
+                ' pairs have recorded purchases. The remaining ',
+                ' paires ont des achats enregistrés. Les cellules ',
+                ' زوجًا لديها مشتريات مسجّلة. أمّا خلايا ',
+              )}
+              <span className="font-mono text-[#F5F5F7]">?</span>
+              {tr(
+                ' cells are unknown opportunities — the exact targets ORBIT scores.',
+                ' restantes sont des opportunités inconnues — exactement ce qu’ORBIT évalue.',
+                ' المتبقية فهي فرص غير مكتشفة يقوم ORBIT بتقييمها.',
+              )}
             </p>
           </div>
         }
         right={
           <DiagramFrame
             figure="FIG 04.B"
-            title="OBSERVED VS. UNOBSERVED ENTRIES"
-            meta={`${sparsityStr} SPARSE`}
-            caption="Bright cells encode log(1 + purchases); empty '?' cells represent unseen candidate products to rank."
+            title={tr('OBSERVED VS. UNOBSERVED ENTRIES', 'ENTRÉES OBSERVÉES VS. INCONNUES', 'القيم المُلاحَظة مقابل غير المُلاحَظة')}
+            meta={`${sparsityStr} ${tr('SPARSE', 'CREUSE', 'متناثرة')}`}
+            caption={tr(
+              "Bright cells encode log(1 + purchases); empty '?' cells represent unseen candidate products to rank.",
+              "Les cellules lumineuses encodent ln(1 + achats) ; les cellules '?' sont les candidats inédits à classer.",
+              "الخلايا المضيئة تمثّل ln(1 + المشتريات)؛ والخلايا '?' هي المنتجات المرشحة للترتيب.",
+            )}
             className="h-full"
             bodyClassName="flex-col items-stretch justify-center px-2"
           >
             <div className="flex w-full flex-col gap-2">
               <div className="grid grid-cols-7 gap-1.5 font-mono text-[clamp(8.5px,0.72cqw,10px)] text-[#858A98]">
-                <div className="text-right pr-1 text-[#22D3EE]">u \ i</div>
+                <div className="pr-1 text-right text-[#22D3EE]">u \ i</div>
                 {MATRIX_ITEMS.map((code) => (
                   <div key={code} className="text-center text-[#A78BFA]">
                     {code}
@@ -113,11 +135,11 @@ export function Slide17InteractionMatrix() {
               <div className="mt-1 flex items-center justify-between font-mono text-[clamp(9px,0.74cqw,10.5px)] text-[#858A98]">
                 <span className="flex items-center gap-2">
                   <span className="inline-block h-2.5 w-2.5 rounded-xs border border-[#22D3EE] bg-[#22D3EE]/25" />
-                  Observed implicit interaction rᵤᵢ
+                  {tr('Observed implicit interaction rᵤᵢ', 'Interaction implicite observée rᵤᵢ', 'تفاعل ضمني مُلاحَظ rᵤᵢ')}
                 </span>
                 <span className="flex items-center gap-2">
                   <span className="inline-block h-2.5 w-2.5 rounded-xs border border-[#252834] bg-[#08090D]" />
-                  Unobserved candidate (?)
+                  {tr('Unobserved candidate (?)', 'Candidat non observé (?)', 'منتج مرشّح غير مُلاحَظ (?)')}
                 </span>
               </div>
             </div>

@@ -2,11 +2,13 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ChapterHeader } from '../../components/ChapterHeader'
 import { DiagramFrame } from '../../components/DiagramFrame'
 import { SplitLayout } from '../../components/SplitLayout'
+import { useLanguage } from '../../i18n/useLanguage'
 import { SlideLayout } from '../../presentation/SlideLayout'
 
 /** Slide 02 — The Central Question */
 export function Slide02CentralQuestion() {
   const reduced = useReducedMotion()
+  const { tr } = useLanguage()
 
   return (
     <SlideLayout>
@@ -15,32 +17,49 @@ export function Slide02CentralQuestion() {
         left={
           <div className="flex flex-col gap-[2.8cqh]">
             <ChapterHeader
-              eyebrow="CHAPTER 01 · THE CENTRAL QUESTION"
+              eyebrow={tr('CHAPTER 01 · THE CENTRAL QUESTION', 'CHAPITRE 01 · LA QUESTION CENTRALE', 'الفصل 01 · السؤال المركزي')}
               title={
                 <>
-                  Patterns without{' '}
-                  <span className="text-[#22D3EE]">explicit rules.</span>
+                  {tr('Patterns without ', 'Des motifs sans ', 'أنماط بلا ')}
+                  <span className="text-[#22D3EE]">{tr('explicit rules.', 'règles explicites.', 'قواعد صريحة.')}</span>
                 </>
               }
-              subtitle="How can a computer recognize complex patterns without a human writing every single condition?"
+              subtitle={tr(
+                'How can a computer recognize complex patterns without a human writing every single condition?',
+                'Comment un ordinateur peut-il reconnaître des motifs complexes sans qu’un humain écrive chaque condition ?',
+                'كيف يستطيع الحاسوب اكتشاف أنماط معقدة دون أن يكتب الإنسان كل شرط يدويًا؟',
+              )}
             />
 
-            <div className="flex flex-col gap-3 border-l border-[#252834] pl-4">
+            <div className="flex flex-col gap-3 border-s border-[#252834] ps-4">
               <div>
                 <div className="font-mono text-[clamp(9.5px,0.78cqw,11px)] tracking-[0.16em] text-[#A78BFA] uppercase">
-                  The Limit of Handcrafted Logic
+                  {tr('The Limit of Handcrafted Logic', 'Les limites de la logique manuelle', 'حدود المنطق اليدوي')}
                 </div>
                 <p className="mt-1 font-sans text-[clamp(12px,1.05cqw,14.5px)] leading-relaxed text-[#858A98]">
-                  With thousands of customers and thousands of gift products, writing static{' '}
-                  <code className="font-mono text-[#F5F5F7]">if / else</code> merchandising rules for every shopper is impossible.
+                  {tr(
+                    'With thousands of customers and thousands of gift products, writing static ',
+                    'Avec des milliers de clients et de produits cadeaux, écrire des règles ',
+                    'مع آلاف العملاء وآلاف المنتجات، يصبح كتابة قواعد ',
+                  )}
+                  <code dir="ltr" className="font-mono text-[#F5F5F7]">if / else</code>
+                  {tr(
+                    ' merchandising rules for every shopper is impossible.',
+                    ' statiques pour chaque acheteur est impossible.',
+                    ' ثابتة لكل متسوق أمرًا مستحيلًا.',
+                  )}
                 </p>
               </div>
               <div>
                 <div className="font-mono text-[clamp(9.5px,0.78cqw,11px)] tracking-[0.16em] text-[#22D3EE] uppercase">
-                  The Shift
+                  {tr('The Shift', 'Le changement de paradigme', 'التحوّل')}
                 </div>
                 <p className="mt-1 font-sans text-[clamp(12px,1.05cqw,14.5px)] leading-relaxed text-[#858A98]">
-                  Instead of encoding answers manually, we let the machine infer structure directly from observed examples.
+                  {tr(
+                    'Instead of encoding answers manually, we let the machine infer structure directly from observed examples.',
+                    'Au lieu d’encoder les réponses à la main, nous laissons la machine déduire la structure directement des exemples observés.',
+                    'بدلًا من برمجة الإجابات يدويًا، ندع الآلة تستنتج البنية مباشرةً من الأمثلة المُلاحَظة.',
+                  )}
                 </p>
               </div>
             </div>
@@ -49,15 +68,18 @@ export function Slide02CentralQuestion() {
         right={
           <DiagramFrame
             figure="FIG 01.B"
-            title="BRITTLE RULES VS. LEARNED STRUCTURE"
-            caption="Static thresholds fracture on edge cases; learned boundaries adapt to the geometry of data."
+            title={tr('BRITTLE RULES VS. LEARNED STRUCTURE', 'RÈGLES RIGIDES VS. STRUCTURE APPRISE', 'قواعد هشة مقابل بنية متعلَّمة')}
+            caption={tr(
+              'Static thresholds fracture on edge cases; learned boundaries adapt to the geometry of data.',
+              'Les seuils statiques cèdent sur les cas limites ; les frontières apprises s’adaptent à la géométrie des données.',
+              'تنهار القواعد الثابتة أمام الحالات الخاصة، بينما تتكيف البنية المتعلَّمة مع هندسة البيانات.',
+            )}
             className="h-full"
           >
             <svg viewBox="0 0 600 360" className="h-full w-full" preserveAspectRatio="xMidYMid meet">
-              {/* Left panel: Brittle rule stack */}
               <rect x="16" y="18" width="256" height="324" rx="3" fill="#08090D" stroke="#252834" />
               <text x="32" y="42" fill="#858A98" fontSize="10" fontFamily="JetBrains Mono" letterSpacing="1.5">
-                EXPLICIT RULE TREE
+                {tr('EXPLICIT RULE TREE', 'ARBRE DE RÈGLES', 'شجرة قواعد صريحة')}
               </text>
 
               {[
@@ -81,31 +103,27 @@ export function Slide02CentralQuestion() {
 
               <rect x="30" y="242" width="228" height="44" rx="2" fill="#11131A" stroke="#A78BFA" strokeDasharray="4 4" />
               <text x="144" y="261" textAnchor="middle" fill="#A78BFA" fontSize="10" fontFamily="JetBrains Mono">
-                UNSEEN VARIATION
+                {tr('UNSEEN VARIATION', 'VARIATION INÉDITE', 'حالة غير متوقعة')}
               </text>
               <text x="144" y="277" textAnchor="middle" fill="#858A98" fontSize="9.5" fontFamily="Inter">
-                Breaks when data shifts
+                {tr('Breaks when data shifts', 'Échoue si les données changent', 'تنهار عند تغيّر البيانات')}
               </text>
 
               <text x="144" y="324" textAnchor="middle" fill="#858A98" fontSize="10" fontFamily="JetBrains Mono">
-                COMPLEXITY: EXPLODES
+                {tr('COMPLEXITY: EXPLODES', 'COMPLEXITÉ : EXPLOSE', 'التعقيد: يتضخم بسرعة')}
               </text>
 
-              {/* Divider arrow */}
               <line x1="286" y1="180" x2="314" y2="180" stroke="#22D3EE" strokeWidth="1.5" />
               <polygon points="314,175 324,180 314,185" fill="#22D3EE" />
 
-              {/* Right panel: Continuous pattern manifold */}
               <rect x="334" y="18" width="250" height="324" rx="3" fill="#08090D" stroke="#252834" />
               <text x="350" y="42" fill="#22D3EE" fontSize="10" fontFamily="JetBrains Mono" letterSpacing="1.5">
-                LEARNED PATTERN SPACE
+                {tr('LEARNED PATTERN SPACE', 'ESPACE DE MOTIFS APPRIS', 'فضاء الأنماط المتعلَّمة')}
               </text>
 
-              {/* Coordinate axes */}
               <line x1="364" y1="288" x2="562" y2="288" stroke="#252834" />
               <line x1="364" y1="68" x2="364" y2="288" stroke="#252834" />
 
-              {/* Smooth learned boundary curve */}
               <motion.path
                 d="M 374 265 C 430 245, 455 170, 488 145 C 515 125, 540 105, 558 84"
                 fill="none"
@@ -117,7 +135,6 @@ export function Slide02CentralQuestion() {
                 transition={{ duration: 0.9, delay: 0.25 }}
               />
 
-              {/* Cluster A (cyan) */}
               {[
                 [394, 198],
                 [412, 165],
@@ -139,7 +156,6 @@ export function Slide02CentralQuestion() {
                 />
               ))}
 
-              {/* Cluster B (violet) */}
               {[
                 [476, 250],
                 [504, 232],
@@ -161,7 +177,6 @@ export function Slide02CentralQuestion() {
                 />
               ))}
 
-              {/* Unseen query point */}
               <motion.g
                 initial={reduced ? false : { opacity: 0, scale: 0.6 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -172,7 +187,7 @@ export function Slide02CentralQuestion() {
               </motion.g>
 
               <text x="459" y="324" textAnchor="middle" fill="#22D3EE" fontSize="10" fontFamily="JetBrains Mono">
-                GENERALIZES FROM EXAMPLES
+                {tr('GENERALIZES FROM EXAMPLES', 'GÉNÉRALISE PAR L’EXEMPLE', 'يعمّم انطلاقًا من الأمثلة')}
               </text>
             </svg>
           </DiagramFrame>

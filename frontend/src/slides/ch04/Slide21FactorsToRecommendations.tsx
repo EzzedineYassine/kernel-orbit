@@ -3,17 +3,19 @@ import { ChapterHeader } from '../../components/ChapterHeader'
 import { DiagramFrame } from '../../components/DiagramFrame'
 import { MathFormula } from '../../components/MathFormula'
 import { SplitLayout } from '../../components/SplitLayout'
+import { useLanguage } from '../../i18n/useLanguage'
 import { SlideLayout } from '../../presentation/SlideLayout'
 
 /** Slide 21 — From Learned Factors to Recommendations */
 export function Slide21FactorsToRecommendations() {
   const reduced = useReducedMotion()
+  const { tr } = useLanguage()
 
   const candidates = [
-    { rank: '#1', code: '22782', name: 'SET 3 WICKER STORAGE BASKETS', state: 'UNSEEN · TOP MATCH', width: 92, accent: '#22D3EE' },
-    { rank: '#2', code: '21620', name: 'SET OF 4 ROSE BOTANICAL CANDLES', state: 'UNSEEN · RANK #2', width: 81, accent: '#22D3EE' },
-    { rank: '—', code: '22423', name: 'REGENCY CAKESTAND 3 TIER', state: 'ALREADY BOUGHT · MASKED', width: 88, accent: '#858A98' },
-    { rank: '#3', code: '21619', name: '4 VANILLA BOTANICAL CANDLES', state: 'UNSEEN · RANK #3', width: 78, accent: '#A78BFA' },
+    { rank: '#1', code: '22782', name: 'SET 3 WICKER STORAGE BASKETS', state: tr('UNSEEN · TOP MATCH', 'INÉDIT · TOP #1', 'جديد · أفضل تطابق'), width: 92, accent: '#22D3EE' },
+    { rank: '#2', code: '21620', name: 'SET OF 4 ROSE BOTANICAL CANDLES', state: tr('UNSEEN · RANK #2', 'INÉDIT · RANG #2', 'جديد · المرتبة #2'), width: 81, accent: '#22D3EE' },
+    { rank: '—', code: '22423', name: 'REGENCY CAKESTAND 3 TIER', state: tr('ALREADY BOUGHT · MASKED', 'DÉJÀ ACHETÉ · MASQUÉ', 'مُشترى مسبقًا · مستبعد'), width: 88, accent: '#858A98' },
+    { rank: '#3', code: '21619', name: '4 VANILLA BOTANICAL CANDLES', state: tr('UNSEEN · RANK #3', 'INÉDIT · RANG #3', 'جديد · المرتبة #3'), width: 78, accent: '#A78BFA' },
   ] as const
 
   return (
@@ -23,19 +25,23 @@ export function Slide21FactorsToRecommendations() {
         left={
           <div className="flex flex-col gap-[2.2cqh]">
             <ChapterHeader
-              eyebrow="CHAPTER 04 · INFERENCE & RANKING"
+              eyebrow={tr('CHAPTER 04 · INFERENCE & RANKING', 'CHAPITRE 04 · INFÉRENCE & CLASSEMENT', 'الفصل 04 · الاستدلال والترتيب')}
               title={
                 <>
-                  From Factors to{' '}
-                  <span className="text-[#22D3EE]">Recommendations</span>
+                  {tr('From Factors to ', 'Des facteurs aux ', 'من العوامل إلى ')}
+                  <span className="text-[#22D3EE]">{tr('Recommendations', 'Recommandations', 'التوصيات')}</span>
                 </>
               }
-              subtitle="Once U and V are fitted, generating personalized product lists requires just three fast steps."
+              subtitle={tr(
+                'Once U and V are fitted, generating personalized product lists requires just three fast steps.',
+                'Une fois U et V entraînées, générer une liste personnalisée ne demande que trois étapes rapides.',
+                'بمجرد تدريب U وV، لا يتطلب توليد قائمة توصيات مخصّصة سوى ثلاث خطوات سريعة.',
+              )}
               compact
             />
 
             <MathFormula
-              label="Affinity Score Computation"
+              label={tr('Affinity Score Computation', 'Calcul du score d’affinité', 'حساب درجة التوافق')}
               compact
               formula={
                 <span className="flex items-center gap-2 text-[0.86em]">
@@ -54,23 +60,31 @@ export function Slide21FactorsToRecommendations() {
                 </span>
               }
               annotations={[
-                { symbol: '1. Score', meaning: 'Dot product across all 3,049 SKUs', accent: 'secondary' },
-                { symbol: '2. Mask', meaning: 'Filter out already-purchased items', accent: 'primary' },
-                { symbol: '3. Rank', meaning: 'Return highest-scoring Top-N gifts', accent: 'neutral' },
+                { symbol: tr('1. Score', '1. Scorer', '1. التقييم'), meaning: tr('Dot product across all 3,049 SKUs', 'Produit scalaire sur les 3 049 produits', 'الضرب النقطي عبر كل المنتجات (3,049)'), accent: 'secondary' },
+                { symbol: tr('2. Mask', '2. Masquer', '2. الاستبعاد'), meaning: tr('Filter out already-purchased items', 'Exclure les articles déjà achetés', 'استبعاد المنتجات المشتراة سابقًا'), accent: 'primary' },
+                { symbol: tr('3. Rank', '3. Classer', '3. الترتيب'), meaning: tr('Return highest-scoring Top-N gifts', 'Retourner les Top-N mieux notés', 'إرجاع أفضل N منتجات بأعلى درجة'), accent: 'neutral' },
               ]}
             />
 
             <div className="rounded-sm border border-[#22D3EE]/50 bg-[#22D3EE]/8 px-4 py-2.5 font-mono text-[clamp(9.5px,0.8cqw,11.5px)] text-[#22D3EE]">
-              NEXT SLIDE → ENTER THE LIVE ORBIT RECOMMENDATION LABORATORY
+              {tr(
+                'NEXT SLIDE → ENTER THE LIVE ORBIT RECOMMENDATION LABORATORY',
+                'SLIDE SUIVANTE → ENTRER DANS LE LABORATOIRE ORBIT EN DIRECT',
+                'الشريحة التالية ← الدخول إلى مختبر ORBIT المباشر للتوصيات',
+              )}
             </div>
           </div>
         }
         right={
           <DiagramFrame
             figure="FIG 04.E"
-            title="SCORING, MASKING & TOP-N RANKING"
+            title={tr('SCORING, MASKING & TOP-N RANKING', 'SCORE, MASQUAGE & CLASSEMENT TOP-N', 'التقييم والاستبعاد وترتيب Top-N')}
             meta="filter_already_liked = True"
-            caption="Previously purchased items are filtered before ranking so every slot introduces a genuinely new product discovery."
+            caption={tr(
+              'Previously purchased items are filtered before ranking so every slot introduces a genuinely new product discovery.',
+              'Les articles déjà achetés sont filtrés avant classement afin que chaque recommandation soit une vraie découverte.',
+              'تُستبعد العناصر المشتراة سابقًا قبل الترتيب لكي يقدّم كل موضع اكتشافًا جديدًا حقيقيًا.',
+            )}
             className="h-full"
             bodyClassName="flex-col items-stretch justify-center gap-3 px-2"
           >
@@ -90,21 +104,15 @@ export function Slide21FactorsToRecommendations() {
                 >
                   <div className="flex items-center justify-between gap-2 font-mono text-[clamp(9.5px,0.78cqw,11px)]">
                     <div className="flex min-w-0 items-center gap-2">
-                      <span
-                        className="shrink-0 font-semibold"
-                        style={{ color: item.accent }}
-                      >
+                      <span className="shrink-0 font-semibold" style={{ color: item.accent }}>
                         {item.rank}
                       </span>
                       <span className="shrink-0 text-[#858A98]">[{item.code}]</span>
-                      <span className={`truncate font-sans text-[clamp(10.5px,0.88cqw,12.5px)] ${masked ? 'line-through text-[#858A98]' : 'text-[#F5F5F7]'}`}>
+                      <span className={`truncate font-sans text-[clamp(10.5px,0.88cqw,12.5px)] ${masked ? 'text-[#858A98] line-through' : 'text-[#F5F5F7]'}`}>
                         {item.name}
                       </span>
                     </div>
-                    <span
-                      className="shrink-0 text-[clamp(8.5px,0.7cqw,10px)]"
-                      style={{ color: item.accent }}
-                    >
+                    <span className="shrink-0 text-[clamp(8.5px,0.7cqw,10px)]" style={{ color: item.accent }}>
                       {item.state}
                     </span>
                   </div>

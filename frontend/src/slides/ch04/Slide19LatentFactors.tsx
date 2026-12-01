@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ChapterHeader } from '../../components/ChapterHeader'
 import { DiagramFrame } from '../../components/DiagramFrame'
 import { SplitLayout } from '../../components/SplitLayout'
+import { useLanguage } from '../../i18n/useLanguage'
 import { SlideLayout } from '../../presentation/SlideLayout'
 
 const FACTOR_DEMO = [
@@ -16,6 +17,7 @@ const FACTOR_DEMO = [
 /** Slide 19 — Discovering Latent Factors */
 export function Slide19LatentFactors() {
   const reduced = useReducedMotion()
+  const { tr } = useLanguage()
 
   return (
     <SlideLayout>
@@ -24,35 +26,53 @@ export function Slide19LatentFactors() {
         left={
           <div className="flex flex-col gap-[2.2cqh]">
             <ChapterHeader
-              eyebrow="CHAPTER 04 · HIDDEN REPRESENTATIONS"
+              eyebrow={tr('CHAPTER 04 · HIDDEN REPRESENTATIONS', 'CHAPITRE 04 · REPRÉSENTATIONS CACHÉES', 'الفصل 04 · التمثيلات الخفية')}
               title={
                 <>
-                  Discovering <span className="text-[#22D3EE]">Latent Factors</span>
+                  {tr('Discovering ', 'Découvrir les ', 'اكتشاف ')}
+                  <span className="text-[#22D3EE]">{tr('Latent Factors', 'Facteurs Latents', 'العوامل الكامنة')}</span>
                 </>
               }
-              subtitle="Latent factors are continuous mathematical coordinates learned automatically to compress purchasing structure across all products."
+              subtitle={tr(
+                'Latent factors are continuous mathematical coordinates learned automatically to compress purchasing structure across all products.',
+                'Les facteurs latents sont des coordonnées mathématiques continues apprises automatiquement pour compresser les habitudes d’achat.',
+                'العوامل الكامنة هي إحداثيات رياضية متصلة تُتعلَّم تلقائيًا لضغط بنية الشراء عبر كامل الكتالوج.',
+              )}
               compact
             />
 
             <div className="flex flex-col gap-2.5">
               <div className="rounded-sm border border-[#22D3EE]/45 bg-[#11131A]/85 px-4 py-2.5">
                 <div className="font-mono text-[clamp(9.5px,0.78cqw,11px)] tracking-[0.16em] text-[#22D3EE]">
-                  CUSTOMER EMBEDDING uᵤ ∈ ℝᵏ
+                  {tr('CUSTOMER EMBEDDING uᵤ ∈ ℝᵏ', 'VECTEUR CLIENT uᵤ ∈ ℝᵏ', 'متجه العميل uᵤ ∈ ℝᵏ')}
                 </div>
                 <p className="mt-1 font-sans text-[clamp(11px,0.92cqw,13px)] text-[#858A98]">
-                  Summarizes a customer’s affinity profile across every hidden purchasing pattern in the gift catalog.
+                  {tr(
+                    'Summarizes a customer’s affinity profile across every hidden purchasing pattern in the gift catalog.',
+                    'Résume le profil d’affinité d’un client à travers chaque schéma d’achat caché du catalogue.',
+                    'يلخّص ملف تفضيلات العميل عبر جميع أنماط الشراء الخفية في الكتالوج.',
+                  )}
                 </p>
               </div>
               <div className="rounded-sm border border-[#A78BFA]/45 bg-[#11131A]/85 px-4 py-2.5">
                 <div className="font-mono text-[clamp(9.5px,0.78cqw,11px)] tracking-[0.16em] text-[#A78BFA]">
-                  PRODUCT EMBEDDING vᵢ ∈ ℝᵏ
+                  {tr('PRODUCT EMBEDDING vᵢ ∈ ℝᵏ', 'VECTEUR PRODUIT vᵢ ∈ ℝᵏ', 'متجه المنتج vᵢ ∈ ℝᵏ')}
                 </div>
                 <p className="mt-1 font-sans text-[clamp(11px,0.92cqw,13px)] text-[#858A98]">
-                  Places products that co-occur across similar taste clusters close together in the same k-dimensional vector space.
+                  {tr(
+                    'Places products that co-occur across similar taste clusters close together in the same k-dimensional vector space.',
+                    'Place proches les uns des autres les produits achetés par des groupes de goûts similaires dans le même espace de dimension k.',
+                    'يضع المنتجات التي تظهر معًا لدى عملاء متشابهين قريبةً في نفس الفضاء المتجهي ذي البُعد k.',
+                  )}
                 </p>
               </div>
               <div className="rounded-sm border border-[#252834] bg-[#08090D] px-4 py-2 font-mono text-[clamp(9px,0.74cqw,10.5px)] text-[#858A98]">
-                <span className="text-[#F5F5F7]">HONEST INTERPRETATION:</span> Latent axes are mathematical directions learned by ALS — they do not have fixed human labels.
+                <span className="text-[#F5F5F7]">{tr('HONEST INTERPRETATION:', 'INTERPRÉTATION HONNÊTE :', 'تفسير علمي صادق:')}</span>{' '}
+                {tr(
+                  'Latent axes are mathematical directions learned by ALS — they do not have fixed human labels.',
+                  'Les axes latents sont des directions mathématiques apprises par ALS — ils n’ont pas d’étiquettes humaines fixes.',
+                  'المحاور الكامنة اتجاهات رياضية يتعلّمها ALS — وليس لها تسميات بشرية ثابتة.',
+                )}
               </div>
             </div>
           </div>
@@ -60,19 +80,23 @@ export function Slide19LatentFactors() {
         right={
           <DiagramFrame
             figure="FIG 04.D"
-            title="VECTOR ALIGNMENT IN LATENT SPACE"
-            meta="SIGNED FACTOR PROFILE"
-            caption="When a customer vector uᵤ and an unseen product vector vᵢ point in matching directions across factors, their dot product is large."
+            title={tr('VECTOR ALIGNMENT IN LATENT SPACE', 'ALIGNEMENT DANS L’ESPACE LATENT', 'تطابق المتجهات في الفضاء الكامن')}
+            meta={tr('SIGNED FACTOR PROFILE', 'PROFIL DE FACTEURS SIGNÉS', 'ملف العوامل الموقّعة')}
+            caption={tr(
+              'When a customer vector uᵤ and an unseen product vector vᵢ point in matching directions across factors, their dot product is large.',
+              'Quand le vecteur client uᵤ et le vecteur produit vᵢ pointent dans la même direction, leur produit scalaire est élevé.',
+              'عندما يتجه متجه العميل uᵤ ومتجه المنتج vᵢ في الاتجاه نفسه عبر العوامل، يكون الضرب النقطي كبيرًا.',
+            )}
             className="h-full"
             bodyClassName="flex-col items-stretch justify-center gap-2.5 px-3"
           >
             <div className="flex items-center justify-between font-mono text-[clamp(9px,0.75cqw,10.5px)] text-[#858A98]">
               <span className="flex items-center gap-2 text-[#22D3EE]">
-                <span className="h-2 w-4 rounded-xs bg-[#22D3EE]" /> Customer uᵤ
+                <span className="h-2 w-4 rounded-xs bg-[#22D3EE]" /> {tr('Customer uᵤ', 'Client uᵤ', 'العميل uᵤ')}
               </span>
-              <span>CENTER = 0.0</span>
+              <span>{tr('CENTER = 0.0', 'CENTRE = 0.0', 'المركز = 0.0')}</span>
               <span className="flex items-center gap-2 text-[#A78BFA]">
-                <span className="h-2 w-4 rounded-xs bg-[#A78BFA]" /> Product vᵢ
+                <span className="h-2 w-4 rounded-xs bg-[#A78BFA]" /> {tr('Product vᵢ', 'Produit vᵢ', 'المنتج vᵢ')}
               </span>
             </div>
 
@@ -83,7 +107,6 @@ export function Slide19LatentFactors() {
                     {row.dim}
                   </div>
                   <div className="col-span-8 flex flex-col gap-1">
-                    {/* User bar */}
                     <div className="relative h-2.5 w-full rounded-xs bg-[#08090D]">
                       <span className="absolute top-0 bottom-0 left-1/2 w-px bg-[#252834]" />
                       <motion.div
@@ -98,7 +121,6 @@ export function Slide19LatentFactors() {
                         className="absolute top-0 bottom-0 rounded-xs bg-[#22D3EE]/80"
                       />
                     </div>
-                    {/* Item bar */}
                     <div className="relative h-2.5 w-full rounded-xs bg-[#08090D]">
                       <span className="absolute top-0 bottom-0 left-1/2 w-px bg-[#252834]" />
                       <motion.div
@@ -115,7 +137,7 @@ export function Slide19LatentFactors() {
                     </div>
                   </div>
                   <div className="col-span-2 text-right font-mono text-[clamp(9px,0.75cqw,10.5px)] text-[#F5F5F7] tabular-nums">
-                    {(row.u * row.v) >= 0 ? '+' : ''}
+                    {row.u * row.v >= 0 ? '+' : ''}
                     {(row.u * row.v).toFixed(2)}
                   </div>
                 </div>

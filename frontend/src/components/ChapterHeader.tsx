@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import type { ReactNode } from 'react'
+import { useLanguage } from '../i18n/useLanguage'
 
 interface ChapterHeaderProps {
   eyebrow: string
@@ -23,14 +24,16 @@ export function ChapterHeader({
   className = '',
 }: ChapterHeaderProps) {
   const reduced = useReducedMotion()
+  const { dir } = useLanguage()
   const centered = align === 'center'
 
   return (
     <motion.header
+      dir={dir}
       initial={reduced ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className={`flex flex-col ${centered ? 'items-center text-center' : 'items-start text-left'} ${className}`}
+      className={`flex flex-col ${centered ? 'items-center text-center' : 'items-start text-start'} ${className}`}
     >
       <div className={`flex items-center gap-2.5 ${centered ? 'justify-center' : ''}`}>
         <span className="h-px w-7 bg-[#A78BFA]" aria-hidden />

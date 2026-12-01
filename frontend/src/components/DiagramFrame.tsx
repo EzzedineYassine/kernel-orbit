@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useLanguage } from '../i18n/useLanguage'
 
 interface DiagramFrameProps {
   figure: string
@@ -23,6 +24,7 @@ export function DiagramFrame({
   className = '',
   bodyClassName = '',
 }: DiagramFrameProps) {
+  const { dir } = useLanguage()
   return (
     <figure
       className={`relative flex min-h-0 flex-col rounded-sm border border-[#252834] bg-[#11131A]/85 p-[clamp(12px,1.35cqw,20px)] ${className}`}
@@ -33,7 +35,7 @@ export function DiagramFrame({
       <span className="pointer-events-none absolute -bottom-px -left-px h-2.5 w-2.5 border-b border-l border-[#252834]" aria-hidden />
       <span className="pointer-events-none absolute -bottom-px -right-px h-2.5 w-2.5 border-b border-r border-[#252834]" aria-hidden />
 
-      <div className="mb-2 flex shrink-0 items-center justify-between gap-3 border-b border-[#252834]/70 pb-2">
+      <div dir={dir} className="mb-2 flex shrink-0 items-center justify-between gap-3 border-b border-[#252834]/70 pb-2">
         <div className="flex min-w-0 items-center gap-2">
           <span className="shrink-0 whitespace-nowrap font-mono text-[clamp(9.5px,0.78cqw,11px)] font-medium tracking-[0.16em] text-[#22D3EE] uppercase">
             {figure}
@@ -51,12 +53,15 @@ export function DiagramFrame({
         )}
       </div>
 
-      <div className={`relative flex min-h-0 flex-1 items-center justify-center overflow-hidden ${bodyClassName}`}>
+      <div dir="ltr" className={`relative flex min-h-0 flex-1 items-center justify-center overflow-hidden ${bodyClassName}`}>
         {children}
       </div>
 
       {caption && (
-        <figcaption className="mt-2 shrink-0 border-t border-[#252834]/60 pt-2 font-mono text-[clamp(9.5px,0.78cqw,11px)] leading-snug text-[#858A98]">
+        <figcaption
+          dir={dir}
+          className="mt-2 shrink-0 border-t border-[#252834]/60 pt-2 font-mono text-[clamp(9.5px,0.78cqw,11px)] leading-snug text-[#858A98]"
+        >
           {caption}
         </figcaption>
       )}

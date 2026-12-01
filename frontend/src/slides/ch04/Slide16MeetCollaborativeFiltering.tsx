@@ -2,11 +2,43 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ChapterHeader } from '../../components/ChapterHeader'
 import { DiagramFrame } from '../../components/DiagramFrame'
 import { SplitLayout } from '../../components/SplitLayout'
+import { useLanguage } from '../../i18n/useLanguage'
 import { SlideLayout } from '../../presentation/SlideLayout'
 
 /** Slide 16 — Meet Collaborative Filtering */
 export function Slide16MeetCollaborativeFiltering() {
   const reduced = useReducedMotion()
+  const { tr } = useLanguage()
+
+  const points = [
+    {
+      key: tr('BEYOND SIMPLE OVERLAP', 'AU-DELÀ DU SIMPLE CHEVAUCHEMENT', 'أبعد من التشابه السطحي'),
+      accent: '#A78BFA',
+      desc: tr(
+        'Matrix factorization does not merely find shoppers who bought the exact same item — it captures global structure across the entire matrix.',
+        'La factorisation matricielle ne cherche pas seulement des achats identiques — elle capture la structure globale de toute la matrice.',
+        'لا يكتفي التحليل المصفوفي بإيجاد من اشترى نفس المنتج — بل يلتقط البنية الشاملة للمصفوفة بأكملها.',
+      ),
+    },
+    {
+      key: tr('ZERO MANUAL METADATA', 'ZÉRO MÉTADONNÉE MANUELLE', 'دون بيانات وصفية يدوية'),
+      accent: '#22D3EE',
+      desc: tr(
+        'Even without category tags or hand-coded descriptions, co-purchasing patterns reveal subtle gift affinities automatically.',
+        'Même sans tags de catégories, les schémas de co-achat révèlent automatiquement des affinités subtiles entre articles.',
+        'حتى دون تصنيفات يدوية، تكشف أنماط الشراء المشترك التوافقات الخفية بين المنتجات تلقائيًا.',
+      ),
+    },
+    {
+      key: tr('PERSONALIZED DISCOVERY', 'DÉCOUVERTE PERSONNALISÉE', 'اكتشاف شخصي مخصّص'),
+      accent: '#F5F5F7',
+      desc: tr(
+        'Surfaces niche catalog items tailored to each shopper’s unique history rather than showing everyone the same bestsellers.',
+        'Met en avant des articles spécialisés adaptés à l’historique de chaque client plutôt que les mêmes best-sellers pour tous.',
+        'يُظهر منتجات متخصّصة تلائم سجل كل متسوق بدلًا من عرض نفس المنتجات الأكثر مبيعًا للجميع.',
+      ),
+    },
+  ]
 
   return (
     <SlideLayout>
@@ -15,36 +47,25 @@ export function Slide16MeetCollaborativeFiltering() {
         left={
           <div className="flex flex-col gap-[2.2cqh]">
             <ChapterHeader
-              eyebrow="CHAPTER 04 · MEET THE MODEL"
+              eyebrow={tr('CHAPTER 04 · MEET THE MODEL', 'CHAPITRE 04 · DÉCOUVRIR LE MODÈLE', 'الفصل 04 · تعرّف على النموذج')}
               title={
                 <>
-                  Meet <span className="text-[#22D3EE]">Collaborative Filtering</span>
+                  {tr('Meet ', 'Découvrir le ', 'تعرّف على ')}
+                  <span className="text-[#22D3EE]">{tr('Collaborative Filtering', 'Filtrage Collaboratif', 'التصفية التعاونية')}</span>
                 </>
               }
-              subtitle="Instead of tagging product attributes manually, collaborative filtering learns shared taste directly from collective purchasing behavior."
+              subtitle={tr(
+                'Instead of tagging product attributes manually, collaborative filtering learns shared taste directly from collective purchasing behavior.',
+                'Au lieu d’étiqueter manuellement les attributs produits, le filtrage collaboratif apprend les goûts partagés depuis les achats collectifs.',
+                'بدلًا من وسم خصائص المنتجات يدويًا، تتعلّم التصفية التعاونية الذوق المشترك مباشرةً من سلوك الشراء الجماعي.',
+              )}
               compact
             />
 
             <div className="flex flex-col gap-2.5">
-              {[
-                {
-                  key: 'BEYOND SIMPLE OVERLAP',
-                  accent: '#A78BFA',
-                  desc: 'Matrix factorization does not merely find shoppers who bought the exact same item — it captures global structure across the entire matrix.',
-                },
-                {
-                  key: 'ZERO MANUAL METADATA',
-                  accent: '#22D3EE',
-                  desc: 'Even without category tags or hand-coded descriptions, co-purchasing patterns reveal subtle gift affinities automatically.',
-                },
-                {
-                  key: 'PERSONALIZED DISCOVERY',
-                  accent: '#F5F5F7',
-                  desc: 'Surfaces niche catalog items tailored to each shopper’s unique history rather than showing everyone the same bestsellers.',
-                },
-              ].map((item, idx) => (
+              {points.map((item, idx) => (
                 <motion.div
-                  key={item.key}
+                  key={item.accent + idx}
                   initial={reduced ? false : { opacity: 0, x: -8 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.35, delay: 0.12 + idx * 0.08 }}
@@ -67,24 +88,26 @@ export function Slide16MeetCollaborativeFiltering() {
         right={
           <DiagramFrame
             figure="FIG 04.A"
-            title="LATENT COLLABORATIVE BRIDGE"
-            meta="CUSTOMERS ↔ FACTORS ↔ PRODUCTS"
-            caption="Customers and products connect through shared latent dimensions learned jointly across all 220,566 training interactions."
+            title={tr('LATENT COLLABORATIVE BRIDGE', 'PONT COLLABORATIF LATENT', 'الجسر التعاوني الكامن')}
+            meta={tr('CUSTOMERS ↔ FACTORS ↔ PRODUCTS', 'CLIENTS ↔ FACTEURS ↔ PRODUITS', 'عملاء ↔ عوامل ↔ منتجات')}
+            caption={tr(
+              'Customers and products connect through shared latent dimensions learned jointly across all 220,566 training interactions.',
+              'Clients et produits se relient via des dimensions latentes partagées apprises sur les 220 566 interactions d’entraînement.',
+              'يترابط العملاء والمنتجات عبر أبعاد كامنة مشتركة متعلَّمة من جميع التفاعلات البالغة 220,566.',
+            )}
             className="h-full"
           >
             <svg viewBox="0 0 560 350" className="h-full w-full" preserveAspectRatio="xMidYMid meet">
-              {/* Column Headers */}
               <text x="86" y="30" textAnchor="middle" fill="#22D3EE" fontSize="10" fontFamily="JetBrains Mono" letterSpacing="1.6">
-                CUSTOMERS (U)
+                {tr('CUSTOMERS (U)', 'CLIENTS (U)', 'العملاء (U)')}
               </text>
               <text x="280" y="30" textAnchor="middle" fill="#F5F5F7" fontSize="10" fontFamily="JetBrains Mono" letterSpacing="1.6">
-                LATENT FACTORS (k)
+                {tr('LATENT FACTORS (k)', 'FACTEURS LATENTS (k)', 'العوامل الكامنة (k)')}
               </text>
               <text x="474" y="30" textAnchor="middle" fill="#A78BFA" fontSize="10" fontFamily="JetBrains Mono" letterSpacing="1.6">
-                PRODUCTS (V)
+                {tr('PRODUCTS (V)', 'PRODUITS (V)', 'المنتجات (V)')}
               </text>
 
-              {/* Edges: Customers -> Latent */}
               {[
                 [128, 86, 232, 92, '#22D3EE', 0.7],
                 [128, 86, 232, 168, '#22D3EE', 0.35],
@@ -108,7 +131,6 @@ export function Slide16MeetCollaborativeFiltering() {
                 />
               ))}
 
-              {/* Edges: Latent -> Products */}
               {[
                 [328, 92, 412, 74, '#A78BFA', 0.75],
                 [328, 92, 412, 142, '#A78BFA', 0.65],
@@ -132,7 +154,6 @@ export function Slide16MeetCollaborativeFiltering() {
                 />
               ))}
 
-              {/* Customer Nodes */}
               {[
                 { y: 66, label: 'CUST-14911' },
                 { y: 150, label: 'CUST-12748' },
@@ -146,11 +167,10 @@ export function Slide16MeetCollaborativeFiltering() {
                 </g>
               ))}
 
-              {/* Latent Nodes */}
               {[
-                { y: 72, tag: 'f₁', hint: 'Latent dim 1' },
-                { y: 148, tag: 'f₂', hint: 'Latent dim 2' },
-                { y: 224, tag: 'fₖ', hint: 'Latent dim k' },
+                { y: 72, tag: 'f₁', hint: tr('Latent dim 1', 'Dim. latente 1', 'بُعد كامن 1') },
+                { y: 148, tag: 'f₂', hint: tr('Latent dim 2', 'Dim. latente 2', 'بُعد كامن 2') },
+                { y: 224, tag: 'fₖ', hint: tr('Latent dim k', 'Dim. latente k', 'بُعد كامن k') },
               ].map((f) => (
                 <g key={f.tag}>
                   <rect x="232" y={f.y} width="96" height="40" rx="20" fill="#11131A" stroke="#F5F5F7" strokeOpacity="0.55" />
@@ -163,7 +183,6 @@ export function Slide16MeetCollaborativeFiltering() {
                 </g>
               ))}
 
-              {/* Product Nodes */}
               {[
                 { y: 54, label: 'WICKER BASKETS' },
                 { y: 122, label: 'ROSE CANDLES' },
@@ -179,7 +198,11 @@ export function Slide16MeetCollaborativeFiltering() {
               ))}
 
               <text x="280" y="330" textAnchor="middle" fill="#858A98" fontSize="9.5" fontFamily="JetBrains Mono">
-                SHARED LATENT GEOMETRY PREDICTS UNSEEN PAIRS EVEN WITH ZERO DIRECT OVERLAP
+                {tr(
+                  'SHARED LATENT GEOMETRY PREDICTS UNSEEN PAIRS EVEN WITH ZERO DIRECT OVERLAP',
+                  'LA GÉOMÉTRIE LATENTE PRÉDIT DES PAIRES INÉDITES MÊME SANS CHEVAUCHEMENT DIRECT',
+                  'الهندسة الكامنة المشتركة تتنبأ بأزواج جديدة حتى دون تقاطع مباشر',
+                )}
               </text>
             </svg>
           </DiagramFrame>

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useLanguage } from '../i18n/useLanguage'
 
 export interface FormulaAnnotation {
   symbol: string
@@ -30,8 +31,10 @@ export function MathFormula({
   compact = false,
   className = '',
 }: MathFormulaProps) {
+  const { dir } = useLanguage()
   return (
     <div
+      dir={dir}
       className={`relative rounded-sm border border-[#252834] bg-[#11131A]/90 ${
         compact ? 'px-4 py-3' : 'px-5 py-4'
       } ${className}`}
@@ -45,6 +48,7 @@ export function MathFormula({
       )}
 
       <div
+        dir="ltr"
         className={`flex items-center font-mono text-[#F5F5F7] ${
           compact ? 'text-[clamp(14px,1.35cqw,19px)]' : 'text-[clamp(17px,1.75cqw,26px)]'
         }`}
@@ -57,6 +61,7 @@ export function MathFormula({
           {annotations.map((item) => (
             <div key={item.symbol} className="flex items-center gap-1.5 text-[clamp(10.5px,0.9cqw,12.5px)]">
               <span
+                dir="ltr"
                 className={`rounded-sm border px-1.5 py-0.5 font-mono text-[clamp(10px,0.85cqw,12px)] ${
                   accentText[item.accent ?? 'neutral']
                 }`}

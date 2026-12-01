@@ -1,6 +1,7 @@
 import { Cpu, Grid2x2, Package, RefreshCw, Sliders, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 import { useOrbitData } from '../hooks/useOrbitData'
+import { useLanguage } from '../i18n/useLanguage'
 import { SlideLayout } from '../presentation/SlideLayout'
 import { LatentSpacePanel } from './LatentSpacePanel'
 import { ModelConfigPanel } from './ModelConfigPanel'
@@ -9,13 +10,6 @@ import { RecommendationsPanel } from './RecommendationsPanel'
 
 type LabTab = 'recommend' | 'products' | 'latent' | 'config'
 
-const TABS: readonly { id: LabTab; label: string; icon: typeof Sparkles }[] = [
-  { id: 'recommend', label: 'Customer & Recs', icon: Sparkles },
-  { id: 'products', label: 'Product Explorer', icon: Package },
-  { id: 'latent', label: 'Matrix & 2D PCA', icon: Grid2x2 },
-  { id: 'config', label: 'Configure & Retrain', icon: Sliders },
-]
-
 /**
  * Slide 22 — The ORBIT Interactive Recommendation Laboratory.
  * Wrapped in `data-interactive-zone="true"` so typing, scrolling lists, and
@@ -23,9 +17,17 @@ const TABS: readonly { id: LabTab; label: string; icon: typeof Sparkles }[] = [
  */
 export function OrbitLaboratory() {
   const { health, loading, retraining, error, refreshAll } = useOrbitData()
+  const { tr } = useLanguage()
   const [activeTab, setActiveTab] = useState<LabTab>('recommend')
   const [selectedCustomerId, setSelectedCustomerId] = useState('')
   const [selectedProductCode, setSelectedProductCode] = useState('')
+
+  const tabs: readonly { id: LabTab; label: string; icon: typeof Sparkles }[] = [
+    { id: 'recommend', label: tr('Customer & Recs', 'Clients & Recos', 'العملاء والتوصيات'), icon: Sparkles },
+    { id: 'products', label: tr('Product Explorer', 'Produits', 'مستكشف المنتجات'), icon: Package },
+    { id: 'latent', label: tr('Matrix & 2D PCA', 'Matrice & ACP 2D', 'المصفوفة وPCA 2D'), icon: Grid2x2 },
+    { id: 'config', label: tr('Configure & Retrain', 'Paramètres & ALS', 'الإعداد وإعادة التدريب'), icon: Sliders },
+  ]
 
   const handleInspectProduct = (code: string) => {
     setSelectedProductCode(code)
@@ -49,12 +51,12 @@ export function OrbitLaboratory() {
             <div className="flex items-center gap-2">
               <Cpu size={14} className="text-[#22D3EE]" />
               <span className="font-display text-[14px] font-semibold tracking-[0.06em] text-[#F5F5F7]">
-                ORBIT LABORATORY
+                {tr('ORBIT LABORATORY', 'LABORATOIRE ORBIT', 'مختبر ORBIT')}
               </span>
             </div>
             <span className="h-3.5 w-px bg-[#252834]" />
-            <div className="flex items-center gap-1" role="tablist" aria-label="ORBIT Laboratory views">
-              {TABS.map((tab) => {
+            <div className="flex items-center gap-1" role="tablist" aria-label={tr('ORBIT Laboratory views', 'Vues du laboratoire ORBIT', 'تبويبات مختبر ORBIT')}>
+              {tabs.map((tab) => {
                 const Icon = tab.icon
                 const active = activeTab === tab.id
                 return (
@@ -79,7 +81,7 @@ export function OrbitLaboratory() {
           </div>
 
           {/* Live ALS Status Telemetry */}
-          <div className="flex items-center gap-2.5 font-mono text-[9.5px]">
+          <div className="flex items-center gap-2.5 font-mono text-[9.5px]" dir="ltr">
             {health ? (
               <>
                 <span className="hidden text-[#858A98] xl:inline">
@@ -88,7 +90,9 @@ export function OrbitLaboratory() {
                 </span>
                 <span className="flex items-center gap-1.5 rounded-xs border border-[#22D3EE]/45 bg-[#22D3EE]/10 px-2 py-0.5 text-[#22D3EE]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#22D3EE]" />
-                  {retraining ? 'RETRAINING…' : 'LIVE ALS'}
+                  {retraining
+                    ? tr('RETRAINING…', 'RÉENTRAÎNEMENT…', 'جارٍ التدريب…')
+                    : tr('LIVE ALS', 'ALS EN DIRECT', 'ALS مباشر')}
                 </span>
               </>
             ) : (
@@ -98,7 +102,11 @@ export function OrbitLaboratory() {
                 className="flex items-center gap-1.5 rounded-xs border border-[#A78BFA]/60 bg-[#A78BFA]/12 px-2 py-0.5 text-[#A78BFA] hover:bg-[#A78BFA]/20"
               >
                 <RefreshCw size={10} className={loading ? 'animate-spin' : ''} />
-                <span>{loading ? 'CONNECTING…' : 'BACKEND OFFLINE · RETRY'}</span>
+                <span>
+                  {loading
+                    ? tr('CONNECTING…', 'CONNEXION…', 'جارٍ الاتصال…')
+                    : tr('BACKEND OFFLINE · RETRY', 'SERVEUR HORS LIGNE · RÉESSAYER', 'الخادم غير متصل · إعادة المحاولة')}
+                </span>
               </button>
             )}
           </div>
@@ -109,12 +117,16 @@ export function OrbitLaboratory() {
           {error && !health ? (
             <div className="flex h-full flex-col items-center justify-center gap-3 rounded-sm border border-dashed border-[#252834] bg-[#11131A]/80 p-6 text-center">
               <div className="font-mono text-xs tracking-[0.18em] text-[#A78BFA]">
-                ORBIT BACKEND NOT REACHABLE
+                {tr('ORBIT BACKEND NOT REACHABLE', 'SERVEUR ORBIT INACCESSIBLE', 'تعذّر الاتصال بخادم ORBIT')}
               </div>
               <p className="max-w-lg font-sans text-sm text-[#858A98]">
-                Start the live Implicit ALS FastAPI server so the laboratory can serve real UCI Online Retail recommendations without mock data:
+                {tr(
+                  'Start the live Implicit ALS FastAPI server so the laboratory can serve real UCI Online Retail recommendations without mock data:',
+                  'Démarrez le serveur FastAPI Implicit ALS afin que le laboratoire serve de vraies recommandations UCI Online Retail sans données simulées :',
+                  'شغّل خادم FastAPI لنموذج Implicit ALS لكي يعرض المختبر توصيات حقيقية من بيانات UCI Online Retail دون بيانات وهمية:',
+                )}
               </p>
-              <code className="rounded-sm border border-[#252834] bg-[#08090D] px-4 py-2 font-mono text-xs text-[#22D3EE]">
+              <code dir="ltr" className="rounded-sm border border-[#252834] bg-[#08090D] px-4 py-2 font-mono text-xs text-[#22D3EE]">
                 cd backend &amp;&amp; .\.venv\Scripts\uvicorn.exe app.main:app --port 8000
               </code>
               <button
@@ -122,7 +134,7 @@ export function OrbitLaboratory() {
                 onClick={() => void refreshAll()}
                 className="mt-1 rounded-sm border border-[#22D3EE] bg-[#22D3EE]/15 px-4 py-1.5 font-mono text-xs text-[#22D3EE] hover:bg-[#22D3EE]/25"
               >
-                Retry Connection
+                {tr('Retry Connection', 'Réessayer la connexion', 'إعادة الاتصال')}
               </button>
             </div>
           ) : (

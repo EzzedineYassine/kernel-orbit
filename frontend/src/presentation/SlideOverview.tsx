@@ -1,12 +1,15 @@
 import { X } from 'lucide-react'
 import { chapterStartIndex } from '../chapters/registry'
 import { usePresentation } from '../hooks/usePresentation'
+import { getChapterTitle, getSlideTitle, HUD_TEXT } from '../i18n/ui'
+import { useLanguage } from '../i18n/useLanguage'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
 /** Modal grid of all slides grouped by chapter; clicking a slide jumps to it. */
 export function SlideOverview() {
   const { chapters, slides, currentIndex, goToSlide, setOverviewOpen } = usePresentation()
+  const { lang, dir, pick } = useLanguage()
 
   const jump = (index: number) => {
     goToSlide(index)
@@ -15,10 +18,11 @@ export function SlideOverview() {
 
   return (
     <div
+      dir={dir}
       className="pointer-events-auto absolute inset-0 z-40 flex items-center justify-center bg-[#08090D]/80 p-8"
       role="dialog"
       aria-modal="true"
-      aria-label="Slide overview"
+      aria-label={pick(HUD_TEXT.overviewHeading)}
       onClick={() => setOverviewOpen(false)}
     >
       <div
@@ -27,16 +31,18 @@ export function SlideOverview() {
       >
         <header className="mb-5 flex items-center justify-between">
           <div className="flex items-baseline gap-3">
-            <h2 className="font-display text-lg font-semibold tracking-[0.12em] text-kernel-text">OVERVIEW</h2>
+            <h2 className="font-display text-lg font-semibold tracking-[0.12em] text-kernel-text">
+              {pick(HUD_TEXT.overviewHeading)}
+            </h2>
             <span className="font-mono text-xs text-kernel-muted">
-              {pad(slides.length)} SLIDES · {pad(chapters.length)} CHAPTERS
+              {HUD_TEXT.overviewMeta[lang](slides.length, chapters.length)}
             </span>
           </div>
           <button
             type="button"
             onClick={() => setOverviewOpen(false)}
             className="rounded-sm border border-kernel-border p-1.5 text-kernel-muted transition-colors hover:border-kernel-primary/60 hover:text-kernel-text"
-            aria-label="Close overview"
+            aria-label={pick(HUD_TEXT.closeOverview)}
           >
             <X size={16} />
           </button>
@@ -51,15 +57,15 @@ export function SlideOverview() {
                 <button
                   type="button"
                   onClick={() => jump(chapterStartIndex[chapter.id])}
-                  className="mb-1 border-b border-kernel-border pb-2 text-left"
+                  className="mb-1 border-b border-kernel-border pb-2 text-start"
                 >
                   <div
                     className={`font-mono text-[10px] tracking-[0.2em] ${isActiveChapter ? 'text-kernel-primary' : 'text-kernel-muted'}`}
                   >
-                    CH {pad(chapter.number)}
+                    {pick(HUD_TEXT.chShort)} {pad(chapter.number)}
                   </div>
                   <div className="line-clamp-2 min-h-[2.5em] font-display text-sm leading-tight font-medium text-kernel-text">
-                    {chapter.title}
+                    {getChapterTitle(chapter.id, lang)}
                   </div>
                 </button>
                 {chapterSlides.map((slide) => {
@@ -70,7 +76,7 @@ export function SlideOverview() {
                       type="button"
                       onClick={() => jump(slide.index)}
                       aria-current={active ? 'true' : undefined}
-                      className={`group flex aspect-video flex-col justify-between rounded-sm border p-2 text-left transition-colors ${
+                      className={`group flex aspect-video flex-col justify-between rounded-sm border p-2 text-start transition-colors ${
                         active
                           ? 'border-kernel-primary bg-kernel-primary/10'
                           : 'border-kernel-border bg-kernel-surface hover:border-kernel-secondary/60'
@@ -78,9 +84,11 @@ export function SlideOverview() {
                     >
                       <span className="flex items-center justify-between font-mono text-[10px] text-kernel-muted">
                         {pad(slide.index + 1)}
-                        {slide.isInteractive && <span className="text-kernel-secondary">LAB</span>}
+                        {slide.isInteractive && <span className="text-kernel-secondary">{pick(HUD_TEXT.labTag)}</span>}
                       </span>
-                      <span className="line-clamp-2 text-[11px] leading-tight text-kernel-text">{slide.title}</span>
+                      <span className="line-clamp-2 text-[11px] leading-tight text-kernel-text">
+                        {getSlideTitle(slide.id, slide.title, lang)}
+                      </span>
                     </button>
                   )
                 })}

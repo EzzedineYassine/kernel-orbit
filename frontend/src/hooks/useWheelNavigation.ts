@@ -23,7 +23,8 @@ function deltaYInPixels(e: WheelEvent): number {
  * while transitioning, while overview is open, or inside `[data-interactive-zone="true"]`.
  */
 export function useWheelNavigation(containerRef: RefObject<HTMLElement | null>) {
-  const { isOverviewOpen, isTransitioning, isFirst, isLast, nextSlide, prevSlide } = usePresentation()
+  const { isOverviewOpen, isSommaireOpen, isTransitioning, isFirst, isLast, nextSlide, prevSlide } =
+    usePresentation()
   const lastTriggerRef = useRef(-Infinity)
   const lastEventRef = useRef(-Infinity)
   const gestureLockedRef = useRef(false)
@@ -33,7 +34,7 @@ export function useWheelNavigation(containerRef: RefObject<HTMLElement | null>) 
     if (!el) return
 
     const onWheel = (e: WheelEvent) => {
-      if (isOverviewOpen) return
+      if (isOverviewOpen || isSommaireOpen) return
       if (isInsideDataInteractiveZone(e.target)) return
       if (e.ctrlKey) return // pinch-zoom gesture on trackpads
 
@@ -67,5 +68,5 @@ export function useWheelNavigation(containerRef: RefObject<HTMLElement | null>) 
 
     el.addEventListener('wheel', onWheel, { passive: true })
     return () => el.removeEventListener('wheel', onWheel)
-  }, [containerRef, isOverviewOpen, isTransitioning, isFirst, isLast, nextSlide, prevSlide])
+  }, [containerRef, isOverviewOpen, isSommaireOpen, isTransitioning, isFirst, isLast, nextSlide, prevSlide])
 }

@@ -1,58 +1,82 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ChapterHeader } from '../../components/ChapterHeader'
+import { useLanguage } from '../../i18n/useLanguage'
 import { SlideLayout } from '../../presentation/SlideLayout'
-
-const APPLICATIONS = [
-  {
-    code: '01',
-    domain: 'E-Commerce & Cross-Selling',
-    mechanism: 'PERSONALIZED DISCOVERY',
-    desc: 'Ranking complementary gifts, “frequently paired with” bundles, and tailored homepage shelves from implicit checkout logs.',
-    accent: '#22D3EE',
-  },
-  {
-    code: '02',
-    domain: 'Music & Audio Discovery',
-    mechanism: 'IMPLICIT PLAY COUNTS',
-    desc: 'Factorizing billions of listening sessions and skip signals into latent sonic neighborhoods for weekly personalized playlists.',
-    accent: '#A78BFA',
-  },
-  {
-    code: '03',
-    domain: 'Video & Streaming Platforms',
-    mechanism: 'WATCH-TIME EMBEDDINGS',
-    desc: 'Combining collaborative latent factors with watch duration to surface niche documentaries and films across vast catalogs.',
-    accent: '#22D3EE',
-  },
-  {
-    code: '04',
-    domain: 'Retail Personalization',
-    mechanism: 'CRM & INVENTORY FIT',
-    desc: 'Powering targeted lifecycle offers, seasonal gift curation, and long-tail catalog activation beyond head bestsellers.',
-    accent: '#A78BFA',
-  },
-] as const
 
 /** Slide 28 — Real-World Applications of Collaborative Filtering */
 export function Slide28RealWorldApplications() {
   const reduced = useReducedMotion()
+  const { tr } = useLanguage()
+
+  const applications = [
+    {
+      code: '01',
+      domain: tr('E-Commerce & Cross-Selling', 'E-Commerce & Vente croisée', 'التجارة الإلكترونية والبيع المتقاطع'),
+      mechanism: tr('PERSONALIZED DISCOVERY', 'DÉCOUVERTE PERSONNALISÉE', 'اكتشاف مخصّص'),
+      desc: tr(
+        'Ranking complementary gifts, “frequently paired with” bundles, and tailored homepage shelves from implicit checkout logs.',
+        'Classement d’articles complémentaires et de rayons personnalisés à partir des journaux de commandes implicites.',
+        'ترتيب المنتجات التكميلية وحزم الشراء والصفحات الرئيسية المخصّصة اعتمادًا على سجلات الدفع الضمنية.',
+      ),
+      accent: '#22D3EE',
+    },
+    {
+      code: '02',
+      domain: tr('Music & Audio Discovery', 'Musique & Découverte Audio', 'اكتشاف الموسيقى والصوتيات'),
+      mechanism: tr('IMPLICIT PLAY COUNTS', 'ÉCOUTES IMPLICITES', 'معدلات الاستماع الضمنية'),
+      desc: tr(
+        'Factorizing billions of listening sessions and skip signals into latent sonic neighborhoods for weekly personalized playlists.',
+        'Factorisation de milliards d’écoutes en voisinages sonores latents pour des playlists hebdomadaires sur mesure.',
+        'تحليل مليارات جلسات الاستماع في فضاءات صوتية كامنة لتوليد قوائم تشغيل أسبوعية مخصّصة.',
+      ),
+      accent: '#A78BFA',
+    },
+    {
+      code: '03',
+      domain: tr('Video & Streaming Platforms', 'Vidéo & Plateformes Streaming', 'منصات الفيديو والبث'),
+      mechanism: tr('WATCH-TIME EMBEDDINGS', 'VECTEURS DE VISIONNAGE', 'تمثيلات وقت المشاهدة'),
+      desc: tr(
+        'Combining collaborative latent factors with watch duration to surface niche documentaries and films across vast catalogs.',
+        'Combinaison de facteurs latents et temps de visionnage pour recommander des films spécialisés dans d’immenses catalogues.',
+        'دمج العوامل الكامنة مع مدة المشاهدة لإبراز الأفلام والوثائقيات المتخصّصة داخل الكتالوجات الضخمة.',
+      ),
+      accent: '#22D3EE',
+    },
+    {
+      code: '04',
+      domain: tr('Retail Personalization', 'Personnalisation Retail', 'تخصيص التجزئة'),
+      mechanism: tr('CRM & INVENTORY FIT', 'CRM & LONGUE TRAÎNE', 'إدارة العملاء وتنشيط المخزون'),
+      desc: tr(
+        'Powering targeted lifecycle offers, seasonal gift curation, and long-tail catalog activation beyond head bestsellers.',
+        'Pilotage d’offres ciblées, sélection de cadeaux saisonniers et activation de la longue traîne du catalogue.',
+        'تشغيل العروض المستهدفة واختيار الهدايا الموسمية وتنشيط منتجات الذيل الطويل في المخزون.',
+      ),
+      accent: '#A78BFA',
+    },
+  ]
 
   return (
     <SlideLayout>
       <div className="col-span-12 flex h-full min-h-0 flex-col gap-[2.2cqh]">
         <ChapterHeader
-          eyebrow="CHAPTER 07 · BEYOND THE ALGORITHM"
+          eyebrow={tr('CHAPTER 07 · BEYOND THE ALGORITHM', 'CHAPITRE 07 · AU-DELÀ DE L’ALGORITHME', 'الفصل 07 · ما وراء الخوارزمية')}
           title={
             <>
-              Where <span className="text-[#22D3EE]">Recommendation Models</span> live.
+              {tr('Where ', 'Où vivent les ', 'أين تعمل ')}
+              <span className="text-[#22D3EE]">{tr('Recommendation Models', 'Modèles de Recommandation', 'نماذج التوصية')}</span>
+              {tr(' live.', '.', ' اليوم.')}
             </>
           }
-          subtitle="Implicit matrix factorization and latent embedding retrieval sit at the core of modern digital discovery."
+          subtitle={tr(
+            'Implicit matrix factorization and latent embedding retrieval sit at the core of modern digital discovery.',
+            'La factorisation matricielle implicite et les vecteurs latents sont au cœur de la découverte numérique moderne.',
+            'يشكّل التحليل المصفوفي الضمني واسترجاع المتجهات الكامنة قلب الاكتشاف الرقمي الحديث.',
+          )}
           compact
         />
 
         <div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-[1.6cqw]">
-          {APPLICATIONS.map((app, idx) => (
+          {applications.map((app, idx) => (
             <motion.article
               key={app.code}
               initial={reduced ? false : { opacity: 0, y: 10 }}
@@ -101,7 +125,7 @@ export function Slide28RealWorldApplications() {
               <div className="flex min-w-0 flex-1 flex-col">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[clamp(9px,0.75cqw,10.5px)] tracking-[0.18em] text-[#858A98]">
-                    DOMAIN {app.code}
+                    {tr('DOMAIN', 'DOMAINE', 'المجال')} {app.code}
                   </span>
                   <span
                     className="font-mono text-[clamp(9px,0.74cqw,10.5px)] tracking-[0.12em]"

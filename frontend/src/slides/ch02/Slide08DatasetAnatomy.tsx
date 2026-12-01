@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ChapterHeader } from '../../components/ChapterHeader'
 import { DiagramFrame } from '../../components/DiagramFrame'
 import { SplitLayout } from '../../components/SplitLayout'
+import { useLanguage } from '../../i18n/useLanguage'
 import { SlideLayout } from '../../presentation/SlideLayout'
 
 const SAMPLE_TRANSACTIONS = [
@@ -16,6 +17,46 @@ const SAMPLE_TRANSACTIONS = [
 /** Slide 08 — Dataset, Customers, Products & Interactions (UCI Online Retail) */
 export function Slide08DatasetAnatomy() {
   const reduced = useReducedMotion()
+  const { tr } = useLanguage()
+
+  const fields = [
+    {
+      term: 'CustomerID',
+      color: '#22D3EE',
+      desc: tr(
+        'Privacy-safe identifier representing one shopper row in matrix R.',
+        'Identifiant anonymisé représentant une ligne client dans la matrice R.',
+        'معرّف آمن للخصوصية يمثّل صف عميل واحد في المصفوفة R.',
+      ),
+    },
+    {
+      term: 'StockCode',
+      color: '#A78BFA',
+      desc: tr(
+        'Normalized product identifier representing one item column in R.',
+        'Identifiant produit normalisé représentant une colonne article dans R.',
+        'رمز منتج موحّد يمثّل عمود منتج واحد في المصفوفة R.',
+      ),
+    },
+    {
+      term: 'Invoice & Qty',
+      color: '#F5F5F7',
+      desc: tr(
+        'Implicit purchase events aggregated into repeat interaction strength.',
+        'Événements d’achat implicites agrégés en intensité d’interaction.',
+        'أحداث شراء ضمنية تُجمَّع لحساب قوة التفاعل المتكرر.',
+      ),
+    },
+    {
+      term: 'InvoiceDate',
+      color: '#858A98',
+      desc: tr(
+        'Timestamp enabling strict chronological train/test evaluation.',
+        'Horodatage permettant une évaluation chronologique stricte.',
+        'طابع زمني يتيح تقييمًا زمنيًا صارمًا دون تسرب مستقبلي.',
+      ),
+    },
+  ]
 
   return (
     <SlideLayout>
@@ -24,28 +65,29 @@ export function Slide08DatasetAnatomy() {
         left={
           <div className="flex flex-col gap-[2cqh]">
             <ChapterHeader
-              eyebrow="CHAPTER 02 · ANATOMY OF RETAIL DATA"
+              eyebrow={tr('CHAPTER 02 · ANATOMY OF RETAIL DATA', 'CHAPITRE 02 · ANATOMIE DES DONNÉES', 'الفصل 02 · بنية بيانات البيع')}
               title={
                 <>
-                  Customers, Products &amp; <span className="text-[#22D3EE]">Interactions</span>
+                  {tr('Customers, Products & ', 'Clients, Produits & ', 'العملاء والمنتجات و')}
+                  <span className="text-[#22D3EE]">{tr('Interactions', 'Interactions', 'التفاعلات')}</span>
                 </>
               }
-              subtitle="ORBIT trains on the official UCI Online Retail dataset — 541,909 real gift store transactions from a UK retailer."
+              subtitle={tr(
+                'ORBIT trains on the official UCI Online Retail dataset — 541,909 real gift store transactions from a UK retailer.',
+                'ORBIT s’entraîne sur le jeu officiel UCI Online Retail — 541 909 transactions réelles d’une boutique de cadeaux britannique.',
+                'يتدرّب ORBIT على مجموعة UCI Online Retail الرسمية — 541,909 معاملة حقيقية لمتجر هدايا بريطاني.',
+              )}
               compact
             />
 
             <div className="flex flex-col gap-2">
-              {[
-                { term: 'CustomerID', color: '#22D3EE', desc: 'Privacy-safe identifier representing one shopper row in matrix R.' },
-                { term: 'StockCode', color: '#A78BFA', desc: 'Normalized product identifier representing one item column in R.' },
-                { term: 'Invoice & Qty', color: '#F5F5F7', desc: 'Implicit purchase events aggregated into repeat interaction strength.' },
-                { term: 'InvoiceDate', color: '#858A98', desc: 'Timestamp enabling strict chronological train/test evaluation.' },
-              ].map((item) => (
+              {fields.map((item) => (
                 <div
                   key={item.term}
                   className="flex items-baseline gap-3 rounded-sm border border-[#252834] bg-[#11131A]/85 px-3.5 py-2"
                 >
                   <span
+                    dir="ltr"
                     className="w-[7.8cqw] shrink-0 font-mono text-[clamp(9.5px,0.8cqw,11px)] font-medium"
                     style={{ color: item.color }}
                   >
@@ -60,26 +102,36 @@ export function Slide08DatasetAnatomy() {
         right={
           <DiagramFrame
             figure="FIG 02.C"
-            title="UCI ONLINE RETAIL LOG (ID: 352)"
-            meta="541,909 RAW ROWS"
-            caption="Real retail logs have no star ratings — every invoice line is an implicit signal of customer interest."
+            title={tr('UCI ONLINE RETAIL LOG (ID: 352)', 'JOURNAL UCI ONLINE RETAIL (ID: 352)', 'سجل UCI ONLINE RETAIL (ID: 352)')}
+            meta={tr('541,909 RAW ROWS', '541 909 LIGNES BRUTES', '541,909 صفًا خامًا')}
+            caption={tr(
+              'Real retail logs have no star ratings — every invoice line is an implicit signal of customer interest.',
+              'Les journaux de vente n’ont pas de notes étoiles — chaque ligne de facture est un signal implicite d’intérêt.',
+              'سجلات البيع الحقيقية لا تحتوي على تقييمات نجوم — كل سطر فاتورة هو إشارة ضمنية للاهتمام.',
+            )}
             className="h-full"
             bodyClassName="flex-col items-stretch justify-center"
           >
             <div className="flex w-full flex-col gap-2.5 px-1">
               <div className="grid grid-cols-12 gap-1 font-mono text-[clamp(8.5px,0.72cqw,10px)] tracking-[0.12em] uppercase">
-                <div className="col-span-3 border-b border-[#22D3EE]/70 pb-1 text-center text-[#22D3EE]">USER u</div>
-                <div className="col-span-6 border-b border-[#A78BFA]/70 pb-1 text-center text-[#A78BFA]">PRODUCT i</div>
-                <div className="col-span-3 border-b border-[#252834] pb-1 text-center text-[#858A98]">SIGNAL</div>
+                <div className="col-span-3 border-b border-[#22D3EE]/70 pb-1 text-center text-[#22D3EE]">
+                  {tr('USER u', 'CLIENT u', 'العميل u')}
+                </div>
+                <div className="col-span-6 border-b border-[#A78BFA]/70 pb-1 text-center text-[#A78BFA]">
+                  {tr('PRODUCT i', 'PRODUIT i', 'المنتج i')}
+                </div>
+                <div className="col-span-3 border-b border-[#252834] pb-1 text-center text-[#858A98]">
+                  {tr('SIGNAL', 'SIGNAL', 'الإشارة')}
+                </div>
               </div>
 
               <div className="overflow-hidden rounded-sm border border-[#252834] bg-[#08090D]">
                 <div className="grid grid-cols-12 border-b border-[#252834] bg-[#11131A] px-2.5 py-2 font-mono text-[clamp(9px,0.74cqw,10.5px)] text-[#858A98]">
-                  <div className="col-span-3 text-[#22D3EE]">Customer</div>
-                  <div className="col-span-2 text-[#A78BFA]">Code</div>
-                  <div className="col-span-4 text-[#A78BFA]">Description</div>
-                  <div className="col-span-1 text-right">Qty</div>
-                  <div className="col-span-2 text-right">Date</div>
+                  <div className="col-span-3 text-[#22D3EE]">{tr('Customer', 'Client', 'العميل')}</div>
+                  <div className="col-span-2 text-[#A78BFA]">{tr('Code', 'Code', 'الرمز')}</div>
+                  <div className="col-span-4 text-[#A78BFA]">{tr('Description', 'Description', 'الوصف')}</div>
+                  <div className="col-span-1 text-right">{tr('Qty', 'Qté', 'الكمية')}</div>
+                  <div className="col-span-2 text-right">{tr('Date', 'Date', 'التاريخ')}</div>
                 </div>
 
                 {SAMPLE_TRANSACTIONS.map((row, idx) => (
@@ -105,7 +157,7 @@ export function Slide08DatasetAnatomy() {
 
               <div className="flex items-center justify-between font-mono text-[clamp(9px,0.74cqw,10.5px)] text-[#858A98]">
                 <span>
-                  <span className="text-[#A78BFA]">REAL GIFT CATALOG</span> · UK Online Retailer (Dec 2010 – Dec 2011)
+                  <span className="text-[#A78BFA]">{tr('REAL GIFT CATALOG', 'CATALOGUE CADEAUX RÉEL', 'كتالوج هدايا حقيقي')}</span> · UK (Dec 2010 – Dec 2011)
                 </span>
                 <span>archive.ics.uci.edu/dataset/352</span>
               </div>

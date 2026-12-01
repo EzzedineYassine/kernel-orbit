@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useLanguage } from '../i18n/useLanguage'
 
 interface SlideLayoutProps {
   /** Optional small mono label rendered above the content (e.g. chapter tag). */
@@ -13,8 +14,10 @@ interface SlideLayoutProps {
  * for the HUD (top bar + bottom bar) and exposes a 12-column content grid.
  */
 export function SlideLayout({ eyebrow, children, className = '' }: SlideLayoutProps) {
+  const { dir } = useLanguage()
   return (
     <div
+      dir={dir}
       className="absolute inset-0 flex flex-col px-[6cqw]"
       style={{
         paddingTop: 'var(--kernel-hud-top)',

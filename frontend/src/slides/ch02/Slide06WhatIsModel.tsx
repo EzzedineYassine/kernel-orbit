@@ -3,11 +3,13 @@ import { ChapterHeader } from '../../components/ChapterHeader'
 import { DiagramFrame } from '../../components/DiagramFrame'
 import { MathFormula } from '../../components/MathFormula'
 import { SplitLayout } from '../../components/SplitLayout'
+import { useLanguage } from '../../i18n/useLanguage'
 import { SlideLayout } from '../../presentation/SlideLayout'
 
 /** Slide 06 — What Is a Recommendation Model? */
 export function Slide06WhatIsModel() {
   const reduced = useReducedMotion()
+  const { tr } = useLanguage()
 
   return (
     <SlideLayout>
@@ -16,17 +18,22 @@ export function Slide06WhatIsModel() {
         left={
           <div className="flex flex-col gap-[2.4cqh]">
             <ChapterHeader
-              eyebrow="CHAPTER 02 · UNDERSTANDING THE MODEL"
+              eyebrow={tr('CHAPTER 02 · UNDERSTANDING THE MODEL', 'CHAPITRE 02 · COMPRENDRE LE MODÈLE', 'الفصل 02 · فهم النموذج')}
               title={
                 <>
-                  A model is a <span className="text-[#A78BFA]">scoring function.</span>
+                  {tr('A model is a ', 'Un modèle est une ', 'النموذج هو ')}
+                  <span className="text-[#A78BFA]">{tr('scoring function.', 'fonction de score.', 'دالة تقييم.')}</span>
                 </>
               }
-              subtitle="In recommendation systems, the model maps a customer and a candidate product to an estimated affinity score."
+              subtitle={tr(
+                'In recommendation systems, the model maps a customer and a candidate product to an estimated affinity score.',
+                'Dans un système de recommandation, le modèle associe un client et un produit candidat à un score d’affinité estimé.',
+                'في أنظمة التوصية، يحوّل النموذج كل زوج (عميل، منتج مرشّح) إلى درجة توافق تقديرية.',
+              )}
             />
 
             <MathFormula
-              label="Recommendation Scoring Function"
+              label={tr('Recommendation Scoring Function', 'Fonction de score de recommandation', 'دالة تقييم التوصية')}
               formula={
                 <span className="flex items-baseline gap-2.5 tracking-wide">
                   <span className="text-[#A78BFA]">f</span>
@@ -46,9 +53,9 @@ export function Slide06WhatIsModel() {
                 </span>
               }
               annotations={[
-                { symbol: 'u, i', meaning: 'Customer ID & candidate product', accent: 'secondary' },
-                { symbol: 'uᵤ · vᵢ', meaning: 'Dot product of learned latent vectors', accent: 'primary' },
-                { symbol: 'r̂', meaning: 'Predicted preference rank score', accent: 'neutral' },
+                { symbol: 'u, i', meaning: tr('Customer ID & candidate product', 'Identifiant client et produit candidat', 'معرّف العميل والمنتج المرشّح'), accent: 'secondary' },
+                { symbol: 'uᵤ · vᵢ', meaning: tr('Dot product of learned latent vectors', 'Produit scalaire des vecteurs latents appris', 'الضرب النقطي للمتجهات الكامنة المتعلَّمة'), accent: 'primary' },
+                { symbol: 'r̂', meaning: tr('Predicted preference rank score', 'Score de préférence prédit', 'درجة التفضيل المتوقّعة'), accent: 'neutral' },
               ]}
             />
           </div>
@@ -56,9 +63,13 @@ export function Slide06WhatIsModel() {
         right={
           <DiagramFrame
             figure="FIG 02.A"
-            title="PERSONALIZED SCORING PIPELINE"
+            title={tr('PERSONALIZED SCORING PIPELINE', 'PIPELINE DE SCORE PERSONNALISÉ', 'مسار التقييم المخصّص')}
             meta="(u, i) → SCORE"
-            caption="For ORBIT, each customer-product pair is scored in latent space and ranked to produce Top-N unseen gift recommendations."
+            caption={tr(
+              'For ORBIT, each customer-product pair is scored in latent space and ranked to produce Top-N unseen gift recommendations.',
+              'Dans ORBIT, chaque paire client-produit est évaluée dans l’espace latent puis classée pour produire le Top-N des recommandations inédites.',
+              'في ORBIT، يُقيَّم كل زوج (عميل-منتج) في الفضاء الكامن ويُرتَّب لإنتاج أفضل N توصيات جديدة.',
+            )}
             className="h-full"
           >
             <svg viewBox="0 0 600 340" className="h-full w-full" preserveAspectRatio="xMidYMid meet">
@@ -69,14 +80,18 @@ export function Slide06WhatIsModel() {
               >
                 <rect x="20" y="90" width="166" height="160" rx="3" fill="#08090D" stroke="#22D3EE" strokeOpacity="0.65" />
                 <text x="103" y="116" textAnchor="middle" fill="#22D3EE" fontSize="10" fontFamily="JetBrains Mono" letterSpacing="1.5">
-                  INPUT PAIR (u, i)
+                  {tr('INPUT PAIR (u, i)', 'PAIRE D’ENTRÉE (u, i)', 'زوج الإدخال (u, i)')}
                 </text>
                 <rect x="34" y="132" width="138" height="44" rx="2" fill="#11131A" stroke="#252834" />
-                <text x="44" y="149" fill="#858A98" fontSize="9" fontFamily="JetBrains Mono">CUSTOMER u</text>
+                <text x="44" y="149" fill="#858A98" fontSize="9" fontFamily="JetBrains Mono">
+                  {tr('CUSTOMER u', 'CLIENT u', 'العميل u')}
+                </text>
                 <text x="44" y="166" fill="#F5F5F7" fontSize="11.5" fontFamily="JetBrains Mono">CUST-14911</text>
 
                 <rect x="34" y="186" width="138" height="48" rx="2" fill="#11131A" stroke="#252834" />
-                <text x="44" y="203" fill="#858A98" fontSize="9" fontFamily="JetBrains Mono">CANDIDATE ITEM i</text>
+                <text x="44" y="203" fill="#858A98" fontSize="9" fontFamily="JetBrains Mono">
+                  {tr('CANDIDATE ITEM i', 'ARTICLE CANDIDAT i', 'المنتج المرشّح i')}
+                </text>
                 <text x="44" y="220" fill="#F5F5F7" fontSize="10" fontFamily="JetBrains Mono">22782 · WICKER SET</text>
               </motion.g>
 
@@ -100,17 +115,17 @@ export function Slide06WhatIsModel() {
               >
                 <rect x="240" y="76" width="144" height="188" rx="4" fill="#A78BFA" fillOpacity="0.1" stroke="#A78BFA" strokeWidth="1.75" />
                 <text x="312" y="106" textAnchor="middle" fill="#A78BFA" fontSize="10" fontFamily="JetBrains Mono" letterSpacing="1.6">
-                  ALS MODEL
+                  {tr('ALS MODEL', 'MODÈLE ALS', 'نموذج ALS')}
                 </text>
                 <text x="312" y="168" textAnchor="middle" fill="#F5F5F7" fontSize="28" fontFamily="JetBrains Mono" fontWeight="600">
                   U · Vᵀ
                 </text>
                 <line x1="262" y1="196" x2="362" y2="196" stroke="#252834" />
                 <text x="312" y="220" textAnchor="middle" fill="#858A98" fontSize="9.5" fontFamily="JetBrains Mono">
-                  32 latent factors
+                  {tr('32 latent factors', '32 facteurs latents', '32 عاملًا كامنًا')}
                 </text>
                 <text x="312" y="238" textAnchor="middle" fill="#A78BFA" fontSize="9.5" fontFamily="JetBrains Mono">
-                  learned from history
+                  {tr('learned from history', 'appris de l’historique', 'متعلَّمة من السجل')}
                 </text>
               </motion.g>
 
@@ -134,17 +149,17 @@ export function Slide06WhatIsModel() {
               >
                 <rect x="434" y="90" width="148" height="160" rx="3" fill="#08090D" stroke="#252834" />
                 <text x="508" y="116" textAnchor="middle" fill="#858A98" fontSize="10" fontFamily="JetBrains Mono" letterSpacing="1.5">
-                  RANKED OUTPUT
+                  {tr('RANKED OUTPUT', 'SORTIE CLASSÉE', 'المخرجات المرتّبة')}
                 </text>
                 <text x="508" y="156" textAnchor="middle" fill="#22D3EE" fontSize="22" fontFamily="JetBrains Mono" fontWeight="600">
                   Top-N
                 </text>
                 <text x="508" y="182" textAnchor="middle" fill="#F5F5F7" fontSize="11" fontFamily="Space Grotesk" fontWeight="600">
-                  Unseen Products
+                  {tr('Unseen Products', 'Produits inédits', 'منتجات جديدة')}
                 </text>
                 <rect x="450" y="198" width="116" height="28" rx="2" fill="#11131A" stroke="#252834" />
                 <text x="508" y="216" textAnchor="middle" fill="#858A98" fontSize="9.5" fontFamily="JetBrains Mono">
-                  sorted by r̂ score
+                  {tr('sorted by r̂ score', 'triés par score r̂', 'مرتّبة حسب r̂')}
                 </text>
               </motion.g>
             </svg>

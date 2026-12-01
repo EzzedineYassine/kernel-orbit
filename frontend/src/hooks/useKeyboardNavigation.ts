@@ -17,12 +17,14 @@ interface KeyboardNavigationOptions {
 export function useKeyboardNavigation({ exitFullscreen }: KeyboardNavigationOptions) {
   const {
     isOverviewOpen,
+    isSommaireOpen,
     isTransitioning,
     nextSlide,
     prevSlide,
     firstSlide,
     lastSlide,
     setOverviewOpen,
+    setSommaireOpen,
   } = usePresentation()
 
   useEffect(() => {
@@ -32,7 +34,10 @@ export function useKeyboardNavigation({ exitFullscreen }: KeyboardNavigationOpti
       if (e.repeat) return
 
       if (e.key === 'Escape') {
-        if (isOverviewOpen) {
+        if (isSommaireOpen) {
+          e.preventDefault()
+          setSommaireOpen(false)
+        } else if (isOverviewOpen) {
           e.preventDefault()
           setOverviewOpen(false)
         } else if (document.fullscreenElement) {
@@ -41,7 +46,7 @@ export function useKeyboardNavigation({ exitFullscreen }: KeyboardNavigationOpti
         return
       }
 
-      if (isOverviewOpen || isTransitioning) return
+      if (isOverviewOpen || isSommaireOpen || isTransitioning) return
       if (isInsideInteractiveZone(e.target)) return
 
       let action: (() => void) | null = null
@@ -64,5 +69,16 @@ export function useKeyboardNavigation({ exitFullscreen }: KeyboardNavigationOpti
 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [isOverviewOpen, isTransitioning, nextSlide, prevSlide, firstSlide, lastSlide, setOverviewOpen, exitFullscreen])
+  }, [
+    isOverviewOpen,
+    isSommaireOpen,
+    isTransitioning,
+    nextSlide,
+    prevSlide,
+    firstSlide,
+    lastSlide,
+    setOverviewOpen,
+    setSommaireOpen,
+    exitFullscreen,
+  ])
 }
